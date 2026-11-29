@@ -94,7 +94,9 @@ jobs:
   # Keep compiler/profile/feature selections aligned so adjacent commands reuse outputs; retain real
   # binary generation, doctests and distinct minimum-version checks.
   build-book-code-on-windows:
-    timeout-minutes: 120
+    # A cold Windows build reached tests at 118 minutes; retain time for doctests,
+    # helper binaries and book rendering after the full build and Clippy checks.
+    timeout-minutes: 180
     name: Build book code on Windows
     runs-on: windows-2025
     steps:

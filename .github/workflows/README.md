@@ -59,6 +59,10 @@ local Docker builds, initialize the submodule with your Git credentials first.
 
 ## CI cost and local checks
 
+The Windows book workflow has a three-hour job limit. A cold run reached tests after
+118 minutes, so the limit includes room for doctests, helper builds, and book rendering.
+All validation steps remain enabled.
+
 Pushes containing only recognized prose changes skip Linux Rust validation; PRs still render
 and spellcheck the book. Native Windows/macOS code workflows follow Rust/configuration paths.
 Unknown files, fixtures, manifests, toolchains and workflow changes retain full validation.
