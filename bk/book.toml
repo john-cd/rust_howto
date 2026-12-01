@@ -85,10 +85,8 @@ command = "../bin/mdbook-linkcheck-compat"
 # # non-negligible performance impact
 follow-web-links = false
 
-# # Are we allowed to link to files outside of the book's root directory? This
-# # may help prevent linking to sensitive files (e.g. "../../../../etc/shadow")
-traverse-parent-directories = true
-# LATER: Disable parent-directory traversal and verify the strict local link check (https://github.com/john-cd/rust_howto/issues/2559).
+# Keep local link targets inside the book source directory.
+traverse-parent-directories = false
 
 # # If necessary, you can exclude one or more links from being checked with a
 # # list of regular expressions. The regex will be applied to the link href (i.e.

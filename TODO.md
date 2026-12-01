@@ -16,7 +16,6 @@
 | [Platform and hardware validation][hosts] | Run [Wasmer Singlepass on macOS][wasmer], verify [screen-reader and backend behavior][gui], or exercise the [firmware and physical-device examples][devices]. |
 | [Code examples][examples] | Compare the client-only and embedded [SurrealDB examples][surreal] and audit their locked license graphs. |
 | [PDF accessibility][pdf] | Verify [reading order, multi-page tables, and keyboard link access][reading] in a current full-book PDF. |
-| [Book link checking][linkcheck] | Identify links that depend on parent-directory traversal and verify the strict local check with traversal disabled. |
 
 <!-- recommended-issue-order:end -->
 
@@ -36,4 +35,3 @@
 [surreal]: https://github.com/john-cd/rust_howto/issues/2282
 [pdf]: https://github.com/john-cd/rust_howto/issues/2444
 [reading]: https://github.com/john-cd/rust_howto/issues/2454
-[linkcheck]: https://github.com/john-cd/rust_howto/issues/2559
