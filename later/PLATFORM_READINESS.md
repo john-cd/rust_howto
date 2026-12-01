@@ -175,8 +175,8 @@ just cargo test --manifest-path bk/crates/Cargo.toml --locked -p rendering_graph
 just cargo test --manifest-path bk/platform/Cargo.toml --locked -p gui --features minifb,softbuffer --examples
 just cargo test --manifest-path bk/platform/Cargo.toml --locked -p gui --features slint --example retained_mode_gui
 just cargo test --manifest-path bk/crates/Cargo.toml --locked -p multimedia_audio --example audio -- --ignored --nocapture
-just cargo +1.98.1 check --manifest-path bk/crates/Cargo.toml --locked -p science --features onnx --example machine_learning
-just cargo +1.98.1 check --manifest-path bk/crates/Cargo.toml --locked -p rendering_graphics_api --features wgpu --example offscreen_render
+just cargo +1.100.1 check --manifest-path bk/crates/Cargo.toml --locked -p science --features onnx --example machine_learning
+just cargo +1.100.1 check --manifest-path bk/crates/Cargo.toml --locked -p rendering_graphics_api --features wgpu --example offscreen_render
 ```
 
 The first command passed 65 tests across 18 targets, with one audio-device test initially ignored; that device test was then run explicitly and passed. The corrected Embassy run passed all 18 tests. The ML forecast's held-out MAE was approximately `0.0075`, compared with `1.05` for repeating the last training week, on the committed synthetic series. No real-data forecasting quality claim follows from that result.

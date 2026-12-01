@@ -13,7 +13,7 @@ homepage = "https://john-cd.com/rust_howto/"
 license-file = "../../LICENSE"
 publish = false
 repository = "https://github.com/john-cd/rust_howto/"
-rust-version = "1.98.1"
+rust-version = "1.100.1"
 
 [workspace.lints.rust]
 # Prohibit unsafe code blocks across the workspace unless explicitly audited

@@ -51,7 +51,7 @@ inherits = "dev"
 inherits = "dev"
 opt-level = 2
 
-# Cargo defaults reference (Cargo 1.100.0). Comments only.
+# Cargo defaults reference (Cargo 1.100.1). Comments only.
 #
 # [build]
 # target = <host>

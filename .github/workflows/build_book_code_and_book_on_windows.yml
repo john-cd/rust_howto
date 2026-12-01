@@ -156,8 +156,8 @@ jobs:
           CARGO_BUILD_TARGET_DIR: ${{ github.workspace }}/.ci/target/rust_howto/msrv/book
           CARGO_BUILD_BUILD_DIR: ${{ github.workspace }}/.ci/build/rust_howto/msrv/book
         run: |
-          rustup toolchain install 1.98.1 --profile minimal
-          cargo +1.98.1 check --workspace --all-targets --locked
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo +1.100.1 check --workspace --all-targets --locked
         working-directory: bk/crates
 
       # Install the tool versions consumed by the following checks. Prefer the existing prebuilt

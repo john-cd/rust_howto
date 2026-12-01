@@ -31,7 +31,7 @@ For lockfiles, feature selection, and dependency updates, see [Dependency Manage
 
 ## Check for Unused Dependencies with Cargo 1.100
 
-Cargo 1.100 reports `cargo::unused_dependencies` when it can determine that a dependency table entry is unused. From the workspace root, run `cargo +1.100.0 check --workspace --all-targets --locked` before removing a candidate. A targeted `--bin` build cannot rule out another binary using a normal dependency; Cargo does not currently lint unused `dev-dependencies`, even with `--all-targets`. A dependency used only to activate a transitive feature can also be a false positive. Check feature and target combinations before editing the manifest, and rerun tests after a removal. The [Cargo lint reference](https://doc.rust-lang.org/cargo/reference/lints.html#unused_dependencies) describes the exact coverage and exceptions.
+Cargo 1.100 reports `cargo::unused_dependencies` when it can determine that a dependency table entry is unused. From the workspace root, run `cargo +1.100.1 check --workspace --all-targets --locked` before removing a candidate. A targeted `--bin` build cannot rule out another binary using a normal dependency; Cargo does not currently lint unused `dev-dependencies`, even with `--all-targets`. A dependency used only to activate a transitive feature can also be a false positive. Check feature and target combinations before editing the manifest, and rerun tests after a removal. The [Cargo lint reference](https://doc.rust-lang.org/cargo/reference/lints.html#unused_dependencies) describes the exact coverage and exceptions.
 
 ## Delay New Registry Releases When Resolving
 

@@ -60,9 +60,9 @@ Remove the attribute and `cargo clippy` reports `expect_used` at the call. Resto
 From the workspace root, install the pinned version and create the starter lockfile once. Commit `Cargo.lock` before running the check in CI.
 
 ```sh
-rustup toolchain install 1.100.0 --component clippy
-cargo +1.100.0 generate-lockfile
-cargo +1.100.0 clippy --workspace --all-targets --locked -- -D warnings
+rustup toolchain install 1.100.1 --component clippy
+cargo +1.100.1 generate-lockfile
+cargo +1.100.1 clippy --workspace --all-targets --locked -- -D warnings
 ```
 
 `--all-targets` checks examples, tests, and benches enabled for the selected features and host. Run additional feature or target combinations as needed. Add `--all-features` when those features are meant to coexist. Pinning the toolchain makes new lints part of a deliberate version update. For a library, check the advertised minimum supported Rust version separately.

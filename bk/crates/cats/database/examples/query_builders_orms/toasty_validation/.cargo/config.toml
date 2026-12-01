@@ -36,7 +36,7 @@ regex-syntax = { opt-level = 3, debug = 0 }
 smallvec = { opt-level = 3, debug = 0 }
 syn = { opt-level = 3, debug = 0 }
 
-# Cargo defaults reference (Cargo 1.100.0). Comments only.
+# Cargo defaults reference (Cargo 1.100.1). Comments only.
 #
 # [build]
 # target = <host>
