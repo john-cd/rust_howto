@@ -19,6 +19,9 @@
 To deploy the book, run **Build the book code and deploy the book to GitHub Pages (Linux)** manually with
 `deploy_to_gh_pages` enabled.
 
+[Prebuild book SDK](prebuild-book-sdk.yml) runs on pushes to `develop` that change SDK inputs or the
+workflow. Manual runs can also validate the current checkout in the published image.
+
 ## Shared composite actions (`../actions`)
 
 | Action                 | Role                                                                                                                                                                                  |
@@ -198,6 +201,17 @@ Events: `pull_request, push, workflow_dispatch`. Branch/path filters and manual 
 | Job | Runs on / reuse | Dependencies | Guard | Main checks or side effects |
 | --- | --- | --- | --- | --- |
 | postgres-example | "ubuntu-24.04" | [] | Successful dependencies (default) | Checkout; Load pinned tool versions; Set up Rust; Run the PostgreSQL CRUD and connection teardown test |
+
+### [Prebuild book SDK](prebuild-book-sdk.yml)
+
+The prebuild job publishes the Dockerfile's `base` target to GHCR using an image-input hash as its tag.
+A hit resolves the published manifest to a digest. A miss uses the Linux amd64 BuildKit cache and
+publishes a new image. Runs for the same ref are serialized without interrupting active work.
+
+A manual run with `validate_book` enabled waits for prebuild and pulls that exact digest with
+read-only package access. It mounts the selected checkout, builds the helper binaries, and runs
+the Rust, dependency audit, and book checks in `.devcontainer/ci.sh`. The job publishes no Pages
+deployment. Its summary records image pull and checkout validation times separately.
 
 ### Caches, permissions and failures
 
