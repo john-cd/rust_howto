@@ -1,0 +1,123 @@
+# Build the source-independent Linux book SDK and optionally verify it with the current checkout.
+# TODO Reviewed ??-??-2026.
+
+name: Prebuild book SDK
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - ".devcontainer/Dockerfile"
+      - ".devcontainer/.env"
+      - ".devcontainer/compose.yaml"
+      - ".devcontainer/compose.ci.yaml"
+      - ".devcontainer/install_*.sh"
+      - ".dockerignore"
+      - ".github/workflows/prebuild-book-sdk.yml"
+  workflow_dispatch:
+    inputs:
+      validate_book:
+        description: Run the Rust, security, and book gates with the prebuilt SDK
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: book-sdk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.image.outputs.ref }}
+    steps:
+      - name: Free SDK build disk space
+        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6
+        with:
+          tool-cache: false
+          docker-images: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+      - name: Build and publish the SDK
+        id: image
+        shell: bash
+        working-directory: .devcontainer
+        env:
+          SDK_KEY: ${{ hashFiles('.devcontainer/Dockerfile', '.devcontainer/.env', '.devcontainer/compose.yaml', '.devcontainer/compose.ci.yaml', '.devcontainer/install_*.sh', '.dockerignore') }}
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${GITHUB_REPOSITORY,,}-book-sdk:$SDK_KEY"
+          log="$RUNNER_TEMP/book-sdk-build.log"
+          start=$SECONDS
+          docker buildx bake -f compose.yaml -f compose.ci.yaml rust-howto-book \
+            --allow=fs.read=.. --push --progress=plain \
+            --set rust-howto-book.target=base \
+            --set rust-howto-book.tags="$image" \
+            --set rust-howto-book.cache-from=type=gha,scope=book-sdk-linux-amd64 \
+            --set rust-howto-book.cache-to=type=gha,mode=max,scope=book-sdk-linux-amd64 \
+            --metadata-file "$RUNNER_TEMP/book-sdk-metadata.json" 2>&1 | tee "$log"
+          digest="$(jq -er '."rust-howto-book"."containerimage.digest"' "$RUNNER_TEMP/book-sdk-metadata.json")"
+          echo "ref=${image%:*}@$digest" >> "$GITHUB_OUTPUT"
+          {
+            echo "SDK build and push took $((SECONDS - start)) seconds."
+            echo "BuildKit reported $(grep -cE '^#[0-9]+ CACHED$' "$log" || true) cached steps."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  validate:
+    if: github.event_name == 'workflow_dispatch' && inputs.validate_book
+    needs: prebuild
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Free test build disk space
+        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6
+        with:
+          tool-cache: false
+          docker-images: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/checkout-book-tooling
+      - uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Validate the checkout in the pinned SDK
+        shell: bash
+        env:
+          SDK_IMAGE: ${{ needs.prebuild.outputs.image }}
+        run: |
+          set -euo pipefail
+          start=$SECONDS
+          docker pull "$SDK_IMAGE"
+          echo "SDK pull took $((SECONDS - start)) seconds." >> "$GITHUB_STEP_SUMMARY"
+          start=$SECONDS
+          docker run --rm \
+            --mount "type=bind,src=$GITHUB_WORKSPACE,dst=/code" \
+            -e CARGO_INCREMENTAL=0 -e RUST_BACKTRACE=1 \
+            --entrypoint bash "$SDK_IMAGE" -euc '
+              git config --global --add safe.directory /code
+              mkdir -p bin
+              cargo +"$RUSTFMT_TOOLCHAIN" build --bins --locked --all-features --release \
+                -Z unstable-options --artifact-dir /code/bin --manifest-path tools/Cargo.toml
+              bash .devcontainer/ci.sh
+            '
+          echo "SDK checkout validation took $((SECONDS - start)) seconds." >> "$GITHUB_STEP_SUMMARY"
