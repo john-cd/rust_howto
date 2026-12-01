@@ -63,6 +63,12 @@ jobs:
           image="ghcr.io/${GITHUB_REPOSITORY,,}-book-sdk:$SDK_KEY"
           log="$RUNNER_TEMP/book-sdk-build.log"
           start=$SECONDS
+          if digest="$(docker buildx imagetools inspect "$image" --format '{{.Manifest.Digest}}')" &&
+             [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]; then
+            echo "ref=${image%:*}@$digest" >> "$GITHUB_OUTPUT"
+            echo "SDK image cache hit after $((SECONDS - start)) seconds." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           docker buildx bake -f compose.yaml -f compose.ci.yaml rust-howto-book \
             --allow=fs.read=.. --push --progress=plain \
             --set rust-howto-book.target=base \
