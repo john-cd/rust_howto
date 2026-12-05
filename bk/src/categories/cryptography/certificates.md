@@ -16,6 +16,8 @@ Test this Cargo-backed example from `bk/crates` with `cargo test --locked -p cry
 {{#include ../../../crates/cats/cryptography/examples/certs/rcgen.rs:example}}
 ```
 
+The [mutual TLS fixture](tls.md) uses Ed25519 signing keys for its temporary certificate authority and identities. The issuer signature authenticates the certificate under that test trust root. Rustls selects the connection’s key-exchange group separately. See [Post-Quantum Migration](post_quantum.md) for the implications for long-lived authentication.
+
 ## DER {#der}
 
 [![der~website][c~der~website~badge]][c~der~website] {{#badges der}} {{hi:Crypto}} {{hi:Asn1}} {{hi:Pkcs}} {{hi:Itu}} {{#categories cryptography=Cryptography,data-structures="Data structures",encoding=Encoding,parser-implementations="Parser implementations",no-std="No standard library"}}

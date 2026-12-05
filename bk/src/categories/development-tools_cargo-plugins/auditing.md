@@ -19,6 +19,19 @@ cargo audit
 
 Run it from the package or workspace root. Review each advisory and select an update or other remediation that fits the project.
 
+## Inspect TLS dependencies and features
+
+Use Cargo's resolved feature graph to identify which dependencies select TLS backends. From this repository's root, compare the example package with the full book workspace:
+
+```sh
+just cargo tree --manifest-path bk/crates/Cargo.toml --locked -p cryptography -e features
+just cargo tree --manifest-path bk/crates/Cargo.toml --locked --workspace -e features -i rustls@0.23.48
+```
+
+Repeat with the deployment target and production features. Follow the edges to the application that installs the provider; a workspace can include multiple providers for different consumers. Record the deployed native library version where applicable, and verify the negotiated group against a representative peer. Run RustSec advisory checks in CI alongside this inventory. See [Post-Quantum Migration](../cryptography/post_quantum.md).
+
+Cargo and rustup also make HTTPS connections independently of your application. The [Rust Foundation's December 4, 2026 review][pqc~rust-foundation] identified a Windows Cargo default and rustup group-preference differences across releases. Check your installed tool versions and their release notes before assuming they share your application's TLS behavior.
+
 ## Embed the Exact Crate Versions in Your Rust Executable for Auditability {#cargo-auditable}
 
 {{#badges cargo-auditable development-tools::cargo-plugins="Cargo plugins" encoding=Encoding}}

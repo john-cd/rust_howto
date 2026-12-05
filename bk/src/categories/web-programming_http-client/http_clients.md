@@ -14,6 +14,8 @@
 
 For a single request, the top-level `reqwest::get` and `reqwest::blocking::get` helpers are convenient. For repeated requests, create a `Client` once and reuse it so connections can be pooled. Configure timeouts and other client-wide behavior with `Client::builder`; call `error_for_status()` when an HTTP error status should become a Rust error, since receiving a response is separate from deciding whether its status is successful.
 
+For HTTPS, inspect the resolved client backend and Rustls provider for your target. The [TLS and mutual TLS recipes](../cryptography/tls.md) select AWS-LC explicitly and test the negotiated group. Native TLS delegates to the platform library. The [December 2026 Rust Foundation review][pqc~rust-foundation] reported that the macOS Secure Transport backend lacked post-quantum support and identified OpenSSL 3.5 or newer for OpenSSL-backed deployments. Verify the library actually loaded on the deployment host.
+
 ### GET Requests
 
 For a complete async GET, see [Make an HTTP Request](requests.md#make-a-http-get-request). Use the blocking API in synchronous code, outside async runtime workers.
