@@ -14,7 +14,7 @@ use std::sync::Arc;
 use anyhow::Context as _;
 use rustls::ClientConfig;
 use rustls::RootCertStore;
-use rustls::crypto::ring;
+use rustls::crypto::aws_lc_rs;
 use rustls::pki_types::ServerName;
 use tokio::io::AsyncWriteExt as _;
 use tokio::net::TcpStream;
@@ -23,7 +23,7 @@ use tokio_rustls::client::TlsStream;
 
 /// Builds a Rustls connector that trusts the supplied certificate roots.
 fn connector_with_roots(root_store: RootCertStore) -> anyhow::Result<TlsConnector> {
-    let config = ClientConfig::builder_with_provider(Arc::new(ring::default_provider()))
+    let config = ClientConfig::builder_with_provider(Arc::new(aws_lc_rs::default_provider()))
         .with_safe_default_protocol_versions()?
         .with_root_certificates(root_store)
         .with_no_client_auth();
@@ -102,7 +102,7 @@ mod tests {
             rcgen::generate_simple_self_signed(vec!["localhost".to_owned()])?;
         let private_key =
             PrivateKeyDer::Pkcs8(PrivatePkcs8KeyDer::from(signing_key.serialize_der()));
-        let provider = Arc::new(ring::default_provider());
+        let provider = Arc::new(aws_lc_rs::default_provider());
         let server_config = ServerConfig::builder_with_provider(provider)
             .with_safe_default_protocol_versions()?
             .with_no_client_auth()
@@ -113,6 +113,14 @@ mod tests {
         let server_task = tokio::spawn(async move {
             let (tcp_stream, _) = listener.accept().await?;
             let mut tls_stream = acceptor.accept(tcp_stream).await?;
+            assert_eq!(
+                tls_stream
+                    .get_ref()
+                    .1
+                    .negotiated_key_exchange_group()
+                    .map(|group| group.name()),
+                Some(rustls::NamedGroup::X25519MLKEM768)
+            );
             let mut request = [0; 4];
             tls_stream.read_exact(&mut request).await?;
             tls_stream.write_all(&request).await?;

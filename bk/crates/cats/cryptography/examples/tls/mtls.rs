@@ -15,7 +15,7 @@ use reqwest::Certificate;
 use reqwest::Client;
 use reqwest::Identity;
 use rustls::crypto::CryptoProvider;
-use rustls::crypto::ring;
+use rustls::crypto::aws_lc_rs;
 
 /// Builds a client that trusts the supplied server CA and presents a client
 ///
@@ -44,7 +44,7 @@ fn install_crypto_provider() -> anyhow::Result<()> {
         return Ok(());
     }
 
-    match ring::default_provider().install_default() {
+    match aws_lc_rs::default_provider().install_default() {
         Ok(()) => Ok(()),
         Err(_) if CryptoProvider::get_default().is_some() => Ok(()),
         Err(_) => bail!("could not install a Rustls crypto provider"),
@@ -106,7 +106,7 @@ mod tests {
     use rcgen::date_time_ymd;
     use rustls::RootCertStore;
     use rustls::ServerConfig;
-    use rustls::crypto::ring;
+    use rustls::crypto::aws_lc_rs;
     use rustls::pki_types::CertificateDer;
     use rustls::pki_types::PrivateKeyDer;
     use rustls::pki_types::PrivatePkcs8KeyDer;
@@ -202,6 +202,14 @@ mod tests {
     async fn serve_one_request(listener: TcpListener, acceptor: TlsAcceptor) -> anyhow::Result<()> {
         let (tcp_stream, _) = listener.accept().await?;
         let mut tls_stream = acceptor.accept(tcp_stream).await?;
+        assert_eq!(
+            tls_stream
+                .get_ref()
+                .1
+                .negotiated_key_exchange_group()
+                .map(|group| group.name()),
+            Some(rustls::NamedGroup::X25519MLKEM768)
+        );
         let mut request = Vec::with_capacity(1024);
 
         while !request.windows(4).any(|window| window == b"\r\n\r\n") {
@@ -235,16 +243,17 @@ mod tests {
         client_roots.add(fixtures.ca_certificate_der.clone())?;
         let verifier = WebPkiClientVerifier::builder_with_provider(
             Arc::new(client_roots),
-            Arc::new(ring::default_provider()),
+            Arc::new(aws_lc_rs::default_provider()),
         )
         .build()?;
-        let server_config = ServerConfig::builder_with_provider(Arc::new(ring::default_provider()))
-            .with_safe_default_protocol_versions()?
-            .with_client_cert_verifier(verifier)
-            .with_single_cert(
-                vec![fixtures.server_certificate_der],
-                fixtures.server_private_key,
-            )?;
+        let server_config =
+            ServerConfig::builder_with_provider(Arc::new(aws_lc_rs::default_provider()))
+                .with_safe_default_protocol_versions()?
+                .with_client_cert_verifier(verifier)
+                .with_single_cert(
+                    vec![fixtures.server_certificate_der],
+                    fixtures.server_private_key,
+                )?;
         let listener = TcpListener::bind("127.0.0.1:0").await?;
         let address = listener.local_addr()?;
         let acceptor = TlsAcceptor::from(Arc::new(server_config));

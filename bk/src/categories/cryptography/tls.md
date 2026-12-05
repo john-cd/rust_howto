@@ -12,7 +12,7 @@ Transport Layer Security (TLS) protects the confidentiality and integrity of net
 
 [`rustls`][c~rustls~docs]↗{{hi:rustls}} is a portable, pure-Rust TLS implementation for clients and servers. The client below loads Mozilla's WebPKI roots, verifies the server certificate and name, and connects to the host in `TLS_SERVER` (port 443 by default). Set `TLS_SERVER` to run a live connection; without it, the example exits without network access. Its test uses a local loopback server and a temporary certificate.
 
-The crate's default provider is `aws-lc-rs`; this example selects `ring` explicitly. Provider choice affects supported platforms and cryptographic capabilities. Keep only the provider features your dependency graph needs, and configure one explicitly when more than one provider is enabled.
+The crate's default provider is `aws-lc-rs`; this example selects `aws-lc-rs` explicitly. Provider choice affects supported platforms and cryptographic capabilities. Keep only the provider features your dependency graph needs, and configure one explicitly when more than one provider is enabled.
 
 ```rust,editable
 {{#include ../../../crates/cats/cryptography/examples/tls/rustls.rs:example}}
@@ -28,7 +28,7 @@ Ordinary HTTPS authenticates the server to the client. Mutual TLS (mTLS) also as
 
 The client trusts the supplied CA certificate and sends a PEM identity bundle containing its certificate chain followed by its private key. PEM is a text encoding of DER data; this example uses a PKCS#8 private key. Keep production private keys in a secret manager or hardware-backed key store, restrict access, rotate them, and never commit or log them. The offline loopback test uses deterministic local fixtures generated in memory from test-only keys.
 
-`tls_certs_only` replaces the client's default roots with the CA supplied here. Rustls still validates the server's certificate chain and the URL hostname; the example does not install an insecure verifier or disable either check. Redirects are disabled so the client identity is not sent to a redirect target. This crate uses reqwest's `rustls-no-provider` feature and installs `ring` only when the application has not selected a Rustls provider. Configure `MTLS_CA_CERT_PEM`, `MTLS_CLIENT_IDENTITY_PEM`, and `MTLS_URL` to make a request with the [`reqwest`][c~reqwest~docs]↗{{hi:reqwest}} client.
+`tls_certs_only` replaces the client's default roots with the CA supplied here. Rustls still validates the server's certificate chain and the URL hostname; the example does not install an insecure verifier or disable either check. Redirects are disabled so the client identity is not sent to a redirect target. This crate uses reqwest's `rustls-no-provider` feature and installs `aws-lc-rs` only when the application has not selected a Rustls provider. Configure `MTLS_CA_CERT_PEM`, `MTLS_CLIENT_IDENTITY_PEM`, and `MTLS_URL` to make a request with the [`reqwest`][c~reqwest~docs]↗{{hi:reqwest}} client.
 
 ```rust,editable
 {{#include ../../../crates/cats/cryptography/examples/tls/mtls.rs:example}}
