@@ -118,7 +118,7 @@ mod tests {
                     .get_ref()
                     .1
                     .negotiated_key_exchange_group()
-                    .map(|group| group.name()),
+                    .map(rustls::crypto::SupportedKxGroup::name),
                 Some(rustls::NamedGroup::X25519MLKEM768)
             );
             let mut request = [0; 4];
