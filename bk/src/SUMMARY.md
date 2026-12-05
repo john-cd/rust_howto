@@ -134,6 +134,7 @@
   - [HMAC](categories/cryptography/hmac.md)
   - [Digital Signatures](categories/cryptography/signature.md)
   - [Digital Certificates](categories/cryptography/certificates.md)
+  - [Post-Quantum Migration](categories/cryptography/post_quantum.md)
   - [TLS](categories/cryptography/tls.md)
   - [Protect Secrets](categories/cryptography/secrets.md)
   - [Cryptographic Utilities](categories/cryptography/cryptography_utilities.md)

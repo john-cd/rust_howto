@@ -1781,3 +1781,8 @@
 [c~num_threads~docs]: https://docs.rs/num_threads
 [c~zstd-safe~docs]: https://docs.rs/zstd-safe
 [c~zstd-sys~docs]: https://docs.rs/zstd-sys
+
+[pqc~ml-dsa]: https://doi.org/10.6028/NIST.FIPS.204
+[pqc~ml-kem]: https://doi.org/10.6028/NIST.FIPS.203
+[pqc~nsa]: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+[pqc~rust-foundation]: https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/

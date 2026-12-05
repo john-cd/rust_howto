@@ -4,6 +4,8 @@
 
 {{#include signature.incl.md}}
 
+See [Post-Quantum Migration](post_quantum.md) for long-lived signing systems.
+
 See the overview above for what a signature proves, how to choose an algorithm, and how to store private keys. The recipes demonstrate signing and verifying data with the listed Rust crates.
 
 ## `ed25519` {#ed25519}

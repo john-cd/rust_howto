@@ -8,6 +8,8 @@ Cryptography provides tools for confidentiality, integrity, and authentication. 
 
 Prefer high-level, well-reviewed APIs and established protocols; do not implement cryptographic primitives yourself. Check the security and maintenance status of the specific crate and algorithm you choose, and review [RustSec advisories][rustsec~advisories]. The [RustCrypto project][rustcrypto~github] provides focused crates for many common algorithms and formats; `ring` and `aws-lc-rs` are other options, and `rustls` is a TLS implementation. `sodiumoxide` is deprecated; for its style of API, consider [`dryoc`][c~dryoc~docs], or use the relevant RustCrypto crates directly.
 
+See [Plan a Post-Quantum Migration](post_quantum.md) to inventory public-key dependencies and prioritize long-lived secrets and signing keys.
+
 ## Encryption
 
 Use authenticated encryption with a shared key for most application data. Public-key cryptography is usually used to establish or wrap keys rather than encrypting large messages directly. See [Encryption](encryption.md) for algorithms and APIs such as `aes-gcm`, `chacha20poly1305`, and legacy `rsa`.
@@ -34,7 +36,7 @@ X.509 certificates bind a public key to claims that a verifier evaluates under a
 
 ## TLS (Transport Layer Security)
 
-Use a maintained TLS implementation instead of assembling a protocol from primitives. See [TLS](tls.md) for `rustls` with `ring` or `aws-lc-rs` providers, and `native-tls` when the operating system's TLS stack is needed.
+Use a maintained TLS implementation instead of assembling a protocol from primitives. See [TLS](tls.md) for `rustls` with the `aws-lc-rs` provider, and `native-tls` when the operating system's TLS stack is needed.
 
 ## Cryptographic Utilities
 

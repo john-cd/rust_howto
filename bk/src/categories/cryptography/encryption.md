@@ -4,6 +4,8 @@
 
 {{#include encryption.incl.md}}
 
+The RSA recipe demonstrates legacy interoperability. For new designs, see [key establishment and post-quantum migration](post_quantum.md).
+
 Use symmetric authenticated encryption to protect application data. The shared key encrypts and authenticates a message; the nonce must follow the algorithm's requirements and must not be reused with the same key for AES-GCM or ChaCha20-Poly1305. Public-key algorithms are generally used to establish or wrap keys rather than encrypt large messages directly. Authentication failure must be treated as an error, and unauthenticated plaintext must not be used.
 
 The AES-GCM and ChaCha20-Poly1305 examples use pure Rust implementations, so
