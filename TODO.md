@@ -10,7 +10,7 @@
 
 | Area | Next action |
 | --- | --- |
-| [Dependency updates and advisories][deps] | Audit the [staging and platform ZIP exceptions][zip] against their current lockfiles. The [book ZIP alerts][book-zip] still depend on ggez. |
+| [Dependency updates and advisories][deps] | Track the [book ZIP alerts][book-zip] while ggez requires ZIP 8.x. |
 | [Maintainer decisions][decisions] | Decide the [analytics policy][analytics] and [first-edition PDF requirements][edition]. The epic also tracks external listings, NLP and DSL coverage, bookmarks, and draft selection. |
 | [Human review][review] | Select a chapter or repository file group from the epic and record the editorial decision there. |
 | [Platform and hardware validation][hosts] | Run [Wasmer Singlepass on macOS][wasmer], verify [screen-reader and backend behavior][gui], or exercise the [firmware and physical-device examples][devices]. |
@@ -21,7 +21,6 @@
 
 [issues]: https://github.com/john-cd/rust_howto/issues?q=is%3Aissue+is%3Aopen
 [deps]: https://github.com/john-cd/rust_howto/issues/2116
-[zip]: https://github.com/john-cd/rust_howto/issues/2434
 [book-zip]: https://github.com/john-cd/rust_howto/issues/2402
 [decisions]: https://github.com/john-cd/rust_howto/issues/2215
 [analytics]: https://github.com/john-cd/rust_howto/issues/2409
