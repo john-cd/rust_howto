@@ -9,7 +9,7 @@
 # the full lockfile is also inspected with `cargo audit`.
 #
 # Unmaintained and unsound warnings (anymap2, bincode, im, paste, rustybuzz,
-# ttf-parser, zvariant, zstd-safe, ...) come from transitive dependencies of the
+# zvariant, zstd-safe, ...) come from transitive dependencies of the
 # GUI, graphics, data-frame, ML, and WebAssembly stacks. They remain teaching
 # exceptions while the chapters stay in staging. `unmaintained`/`unsound` below
 # only consider direct workspace dependencies, which are listed individually.
@@ -22,7 +22,6 @@ ignore = [
   { id = "RUSTSEC-2026-0258", reason = "h2 0.3.27 is pinned by hyper 0.14 through geocoding 0.4 in science_geo. Only the optional locate_online helper reaches the fixed OpenStreetMap provider; the example entry point and tests use a fake provider, and users cannot select an endpoint. A malicious peer could still send hostile HTTP/2 frames if that helper is used. No compatible geocoding update exists; keep staging-only. Review by 2026-12-16. https://github.com/john-cd/rust_howto/issues/2116" },
   { id = "RUSTSEC-2026-0194", reason = "quick-xml 0.39.4 is pinned by urdf-rs 0.9.1 (via k 0.32.0 in science_robotics); the fix is in 0.41. The kinematics example parses only a URDF string embedded in the source, never untrusted XML. Recheck when urdf-rs updates quick-xml; keep staging-only. Review by 2026-12-16. https://github.com/john-cd/rust_howto/issues/2116" },
   { id = "RUSTSEC-2026-0195", reason = "quick-xml 0.39.4 is pinned by urdf-rs 0.9.1 (via k 0.32.0 in science_robotics); the fix is in 0.41. The kinematics example parses only a URDF string embedded in the source, never untrusted XML. Recheck when urdf-rs updates quick-xml; keep staging-only. Review by 2026-12-16. https://github.com/john-cd/rust_howto/issues/2116" },
-  { id = "RUSTSEC-2026-0192", reason = "The staging rendering font-metrics example directly uses unmaintained ttf-parser 0.25.1. Upstream has no fixed release; evaluate replacing the parser with skrifa. Other GUI and game dependencies also select this version. Review by 2026-12-16. https://github.com/john-cd/rust_howto/issues/2116" },
   { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5.5 has secret-dependent timing in operations intended to be constant-time. The locked graph still reaches elliptic-curve 0.13.8 through Alloy's k256 0.13 and str0m's p256/p384 0.13; those crates need compatible updates to use the fixed crypto-bigint 0.7 line. The timing risk remains, so keep affected examples staging-only and recheck when either chain changes. Review by 2026-12-16. https://github.com/john-cd/rust_howto/issues/2116" },
   { id = "RUSTSEC-2025-0035", reason = "macroquad is a direct dependency of a staging crate; no fixed release exists. Replace or isolate it before the chapter leaves staging. Review by 2026-12-16. https://github.com/john-cd/rust_howto/issues/2116" },
   { id = "RUSTSEC-2024-0436", reason = "paste is a direct dependency of a staging crate. Replace it (for example with pastey) before promotion. Review by 2026-12-16. https://github.com/john-cd/rust_howto/issues/2116" },
