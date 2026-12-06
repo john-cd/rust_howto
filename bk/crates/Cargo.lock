@@ -2357,7 +2357,7 @@ dependencies = [
  "serde_json",
  "tokio",
  "tower",
- "tower-sessions",
+ "tower-sessions 0.15.0",
  "webauthn-authenticator-rs",
  "webauthn-rs",
 ]
@@ -3282,19 +3282,21 @@ dependencies = [
 
 [[package]]
 name = "axum-login"
-version = "0.18.0"
+version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "964ea6eb764a227baa8c3368e45c94d23b6863cc7b880c6c9e341c143c5a5ff7"
+checksum = "cd5ea606018f13fa5b4e6f7c0cf8c762f09298459c447ca62fcab4e380159660"
 dependencies = [
  "axum 0.8.9",
  "form_urlencoded",
+ "pin-project",
  "serde",
  "subtle",
  "thiserror 2.0.21",
+ "tokio",
  "tower-cookies",
  "tower-layer",
  "tower-service",
- "tower-sessions",
+ "tower-sessions 0.15.0",
  "tracing",
  "urlencoding",
 ]
@@ -3322,7 +3324,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tower",
- "tower-sessions-core",
+ "tower-sessions-core 0.14.0",
  "tracing",
 ]
 
@@ -32545,8 +32547,26 @@ dependencies = [
  "tower-cookies",
  "tower-layer",
  "tower-service",
- "tower-sessions-core",
- "tower-sessions-memory-store",
+ "tower-sessions-core 0.14.0",
+ "tower-sessions-memory-store 0.14.0",
+ "tracing",
+]
+
+[[package]]
+name = "tower-sessions"
+version = "0.15.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "518dca34b74a17cadfcee06e616a09d2bd0c3984eff1769e1e76d58df978fc78"
+dependencies = [
+ "async-trait",
+ "http 1.5.0",
+ "time",
+ "tokio",
+ "tower-cookies",
+ "tower-layer",
+ "tower-service",
+ "tower-sessions-core 0.15.0",
+ "tower-sessions-memory-store 0.15.0",
  "tracing",
 ]
 
@@ -32572,6 +32592,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "tower-sessions-core"
+version = "0.15.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "568531ec3dfcf3ffe493de1958ae5662a0284ac5d767476ecdb6a34ff8c6b06c"
+dependencies = [
+ "async-trait",
+ "axum-core 0.5.6",
+ "base64 0.22.1",
+ "futures",
+ "http 1.5.0",
+ "parking_lot 0.12.5",
+ "rand 0.9.5",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "time",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "tower-sessions-memory-store"
 version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -32580,7 +32621,19 @@ dependencies = [
  "async-trait",
  "time",
  "tokio",
- "tower-sessions-core",
+ "tower-sessions-core 0.14.0",
+]
+
+[[package]]
+name = "tower-sessions-memory-store"
+version = "0.15.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "713fabf882b6560a831e2bbed6204048b35bdd60e50bbb722902c74f8df33460"
+dependencies = [
+ "async-trait",
+ "time",
+ "tokio",
+ "tower-sessions-core 0.15.0",
 ]
 
 [[package]]
@@ -34389,7 +34442,7 @@ dependencies = [
  "tower",
  "tower-cookies",
  "tower-http 0.7.1",
- "tower-sessions",
+ "tower-sessions 0.14.0",
  "tracing",
  "tracing-subscriber",
  "trybuild",

@@ -193,7 +193,7 @@ type AuthSession = axum_login::AuthSession<Backend>;
 /// If the credentials do not match or the user does not exist, returns `StatusCode::UNAUTHORIZED`.
 /// Any backend or session store failure results in `StatusCode::INTERNAL_SERVER_ERROR`.
 /// Handlers run asynchronously and concurrently on the Axum runtime.
-async fn login(mut session: AuthSession, Form(creds): Form<Credentials>) -> impl IntoResponse {
+async fn login(session: AuthSession, Form(creds): Form<Credentials>) -> impl IntoResponse {
     match session.authenticate(creds).await {
         Ok(Some(user)) => match session.login(&user).await {
             Ok(()) => StatusCode::OK,
@@ -211,7 +211,7 @@ async fn login(mut session: AuthSession, Form(creds): Form<Credentials>) -> impl
 /// unauthenticated visitors to `/login`.
 /// Executes asynchronously and can be invoked concurrently by multiple requests.
 async fn protected(session: AuthSession) -> String {
-    match session.user {
+    match session.user().await {
         Some(user) => format!("Hello, {}!", user.username),
         None => "Hello, stranger!".to_owned(),
     }
