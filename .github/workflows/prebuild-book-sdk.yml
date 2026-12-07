@@ -4,6 +4,7 @@
 name: Prebuild book SDK
 
 on:
+  # Develop pushes react to image inputs and changes to this workflow.
   push:
     branches: [develop]
     paths:
@@ -24,11 +25,13 @@ on:
 permissions:
   contents: read
 
+# Serialize each ref so a newer request does not interrupt image publication.
 concurrency:
   group: book-sdk-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  # Publish the Dockerfile base target to GHCR. Only this job can write packages.
   prebuild:
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -57,12 +60,14 @@ jobs:
         shell: bash
         working-directory: .devcontainer
         env:
+          # Keep this hash aligned with the image inputs in the push filter above.
           SDK_KEY: ${{ hashFiles('.devcontainer/Dockerfile', '.devcontainer/.env', '.devcontainer/compose.yaml', '.devcontainer/compose.ci.yaml', '.devcontainer/install_*.sh', '.dockerignore') }}
         run: |
           set -euo pipefail
           image="ghcr.io/${GITHUB_REPOSITORY,,}-book-sdk:$SDK_KEY"
           log="$RUNNER_TEMP/book-sdk-build.log"
           start=$SECONDS
+          # Prefer the published manifest. On a miss, reuse BuildKit layers when available.
           if digest="$(docker buildx imagetools inspect "$image" --format '{{.Manifest.Digest}}')" &&
              [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]; then
             echo "ref=${image%:*}@$digest" >> "$GITHUB_OUTPUT"
@@ -83,6 +88,7 @@ jobs:
             echo "BuildKit reported $(grep -cE '^#[0-9]+ CACHED$' "$log" || true) cached steps."
           } >> "$GITHUB_STEP_SUMMARY"
 
+  # Manual validation consumes the immutable digest from prebuild and cannot publish Pages.
   validate:
     if: github.event_name == 'workflow_dispatch' && inputs.validate_book
     needs: prebuild
@@ -116,6 +122,7 @@ jobs:
           docker pull "$SDK_IMAGE"
           echo "SDK pull took $((SECONDS - start)) seconds." >> "$GITHUB_STEP_SUMMARY"
           start=$SECONDS
+          # Mount this run's checkout and rebuild its helper binaries before the shared CI script.
           docker run --rm \
             --mount "type=bind,src=$GITHUB_WORKSPACE,dst=/code" \
             -e CARGO_INCREMENTAL=0 -e RUST_BACKTRACE=1 \
