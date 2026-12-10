@@ -13,8 +13,8 @@ set script-interpreter := ["C:/Program Files/Git/bin/bash.exe"]
 
 exe := if os_family() == "windows" { ".exe" } else { "" }
 root := replace(clean(source_directory() + "/../../.."), "\\", "/")
-book_root := clean(root + "/bk")
-code_root := clean(book_root + "/crates")
+book_root := root + "/bk"
+code_root := book_root + "/crates"
 rustfmt_toolchain_default := trim(replace_regex(read(join(root, "rustfmt-toolchain.toml")), '(?s).*channel\s*=\s*"([^"]+)".*', "$1"))
 rustfmt_toolchain_override := env("RUSTFMT_TOOLCHAIN", "")
 # Features of the `database` package that build without Oracle's native OCI SDK.

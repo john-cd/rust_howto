@@ -61,7 +61,9 @@ export CARGO_BUILD_BUILD_DIR := if host_build_volume == "ok" { build_intermediat
 build_wrapper_default := if os_family() == "windows" { "" } else { "sccache" }
 export RUSTC_WRAPPER := env("RUSTC_WRAPPER", build_wrapper_default)
 export CARGO_BUILD_RUSTC_WRAPPER := env("CARGO_BUILD_RUSTC_WRAPPER", build_wrapper_default)
-export CARGO_INCREMENTAL := env("CARGO_INCREMENTAL", if os_family() == "windows" { "1" } else { "0" })
+# A configured compiler wrapper can reject incremental compilation.
+build_incremental_default := if os_family() == "windows" { if RUSTC_WRAPPER + CARGO_BUILD_RUSTC_WRAPPER == "" { "1" } else { "0" } } else { "0" }
+export CARGO_INCREMENTAL := env("CARGO_INCREMENTAL", build_incremental_default)
 export SCCACHE_DIR := build_code_sccache_root
 export SCCACHE_CACHE_SIZE := "45G"
 export SCCACHE_BASEDIRS := build_sccache_basedirs
