@@ -77,7 +77,7 @@ so parallel validations cannot pull another run's source snapshot. Validation ca
 while explicitly requested publication keeps the protected Pages concurrency group.
 
 Trusted Windows static checks and optional tools-workspace compilation can be run through
-[local_runners' manual workflow](https://github.com/john-cd/local_runners/actions/workflows/rust-repositories.yml).
+[local_runners' manual workflow](https://github.com/john-cd-labs/local_runners/actions/workflows/rust-repositories.yml).
 It resolves the current `develop` SHA, runs only when dispatched by the owner, and serializes
 the three Rust repositories on J-RAZER. Fork PRs remain on GitHub-hosted runners. Full local
 checks require 15 GiB free on D: and use two Cargo workers; static checks remain available.
