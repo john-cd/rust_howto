@@ -14,6 +14,13 @@ Start by recording what each system protects, who controls its keys and updates,
 
 In TLS 1.3, hybrid X25519MLKEM768 combines classical X25519 with ML-KEM-768, a post-quantum key encapsulation mechanism. The handshake establishes keys; authenticated symmetric encryption protects the application records. Check the group actually negotiated with each peer. A successful HTTPS request alone tells you little about the selected group. The [TLS recipe](tls.md#rustls) tests negotiation on loopback. [ML-KEM specification][pqc~ml-kem].
 
+The Rustls loopback test reads the group from the established server connection and checks
+for X25519MLKEM768:
+
+```rust,editable,noplayground
+{{#include ../../../crates/cats/cryptography/examples/tls/rustls.rs:negotiated_hybrid_group}}
+```
+
 ## Preserve trust in signed updates
 
 Ed25519, ECDSA, and RSA signatures rely on classical public-key assumptions. For systems that must authenticate updates over a long lifetime, evaluate a standardized post-quantum signature such as [ML-DSA][pqc~ml-dsa] within the protocol and verifier you deploy. Inventory boot ROMs and hardware roots of trust before buying devices. A verifier fixed in silicon may require hardware replacement. Test old and upgraded devices, including signature size, storage, and recovery behavior, before changing the signing service.

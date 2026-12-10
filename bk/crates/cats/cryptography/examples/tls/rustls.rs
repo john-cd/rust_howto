@@ -113,6 +113,7 @@ mod tests {
         let server_task = tokio::spawn(async move {
             let (tcp_stream, _) = listener.accept().await?;
             let mut tls_stream = acceptor.accept(tcp_stream).await?;
+            // ANCHOR: negotiated_hybrid_group
             assert_eq!(
                 tls_stream
                     .get_ref()
@@ -121,6 +122,7 @@ mod tests {
                     .map(rustls::crypto::SupportedKxGroup::name),
                 Some(rustls::NamedGroup::X25519MLKEM768)
             );
+            // ANCHOR_END: negotiated_hybrid_group
             let mut request = [0; 4];
             tls_stream.read_exact(&mut request).await?;
             tls_stream.write_all(&request).await?;
