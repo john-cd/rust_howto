@@ -47,7 +47,12 @@ it. `CODE_PYTHON_ENV_ROOT`, `CODE_PYTHON_BUILD_ROOT`, and
 `CODE_PYTHON_OUTPUT_ROOT` select external per-project/per-worktree locations.
 See the README for this repository's project paths and commands.
 
-## Current state
+## December 10, 2026 layout
+
+Slots a and b follow develop. Slots c and d and their isolated targets were removed.
+The workflow-contract branch and existing archive refs were retained.
+
+## Earlier state
 
 Reviewed 2026-11-16. The primary checkout is on `develop` at `178910f75` for
 this snapshot, ten commits ahead of `origin/develop`; this `WORKTREES.md`
