@@ -134,6 +134,10 @@ Events: `push, pull_request, workflow_dispatch`. Branch/path filters and manual 
 
 ### [Build the book code and deploy the book to GitHub Pages (Linux)](build_deploy_book.yml)
 
+For PDF accessibility review, dispatch with `build_pdf=true` and `deploy_to_gh_pages=false`.
+Download `book-pdf-review-<commit>` from the run. It contains `book.pdf`, `SHA256SUMS`, and
+`source-revision.txt`. Verify the downloaded PDF with `sha256sum -c SHA256SUMS`.
+
 Events: `workflow_call, push, pull_request, workflow_dispatch`. Branch/path filters and manual defaults are defined in the linked file.
 
 | Job | Runs on / reuse | Dependencies | Guard | Main checks or side effects |

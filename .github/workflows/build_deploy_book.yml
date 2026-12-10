@@ -396,6 +396,23 @@ jobs:
         if: always()
         run: |
           if [ -d .ci ]; then sudo chown -R "$(id -u):$(id -g)" .ci; fi
+      - name: Prepare PDF review artifact
+        if: ${{ inputs.build_pdf }}
+        run: |
+          test -s book/pandoc/pdf/book.pdf
+          review_dir="$RUNNER_TEMP/book-pdf-review"
+          mkdir -p "$review_dir"
+          cp book/pandoc/pdf/book.pdf "$review_dir/book.pdf"
+          cd "$review_dir"
+          sha256sum book.pdf > SHA256SUMS
+          printf '%s\n' "$GITHUB_SHA" > source-revision.txt
+      - name: Upload PDF review artifact
+        if: ${{ inputs.build_pdf }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: book-pdf-review-${{ github.sha }}
+          path: ${{ runner.temp }}/book-pdf-review/
+          if-no-files-found: error
       # Transfer this job output to the next consumer or retain diagnostics. Uploading an artifact
       # alone does not execute the deployment job.
       - name: Upload artifacts
