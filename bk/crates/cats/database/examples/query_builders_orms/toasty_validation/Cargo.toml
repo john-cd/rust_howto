@@ -11,12 +11,12 @@ publish = false
 # Flexible concrete Error type built on std::error::Error
 anyhow = "1.0.104"
 # An async ORM for Rust supporting SQL and NoSQL databases
-toasty = { version = "0.11.0", default-features = false, features = ["sqlite"] }
+toasty = { version = "0.12.0", default-features = false, features = ["sqlite"] }
 # Runtime and entrypoint macro required by the reused asynchronous example.
 tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
 
-# Toasty's SQLite driver uses a newer libsqlite3-sys than the database examples
-# workspace, so validate this example in an independent dependency graph.
+# Validate the optional Toasty example and its bundled SQLite in an independent
+# dependency graph.
 [workspace]
 resolver = "3"
 
