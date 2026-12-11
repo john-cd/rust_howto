@@ -22,9 +22,13 @@
 The standalone example lockfile refresh at `160484d7b` passed the hosted audit, PostgreSQL
 examples, and Windows, macOS, and Linux checks. [Validation results][lockfile-checks]
 
+After the standalone Toasty SQLite upgrade at `dd757ff61`, `just deny` passed across all
+14 configured workspaces. [Audit results][audit-sweep]
+
 [issues]: https://github.com/john-cd/rust_howto/issues?q=is%3Aissue+is%3Aopen
 [deps]: https://github.com/john-cd/rust_howto/issues/2116
 [lockfile-checks]: https://github.com/john-cd/rust_howto/issues/2116#issuecomment-7612551622
+[audit-sweep]: https://github.com/john-cd/rust_howto/issues/2591#issuecomment-7620516833
 [book-zip]: https://github.com/john-cd/rust_howto/issues/2402
 [decisions]: https://github.com/john-cd/rust_howto/issues/2215
 [analytics]: https://github.com/john-cd/rust_howto/issues/2409
