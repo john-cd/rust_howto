@@ -49,6 +49,18 @@ just cargo test --manifest-path bk/crates/Cargo.toml --locked -p science --featu
 | [Rendering Engines](../bk/src/categories/rendering_engine/index.md) | The expanded engine-responsibility guide and bounded offscreen rendering core. | The wgpu example has offscreen GPU pixel checks. The separate three-d example passed the Linux OpenGL window lifecycle and pixel checks in [#2357](https://github.com/john-cd/rust_howto/issues/2357). |
 | [Game Engines](../bk/src/categories/game-engines/index.md) | Macroquad and ggez desktop loops, Bevy ECS scheduling, and Fyrox plugin logic. | Nine Windows engine tests passed with all features. The separate Macroquad and ggez smoke runs presented three and two frames. The Bevy and Fyrox commands ran headlessly. Full Bevy and Fyrox renderer and editor integration remains outside these checks. |
 
+### Linux X11 clipboard
+
+On December 11, 2026, both ignored clipboard tests passed at `f2c5aadc1` on
+J-RAZER Ubuntu WSL with Rust 1.100.1, arboard 3.7.0, and a disposable Ubuntu
+24.04 Xvfb display. The tests verified a text round trip and the example
+entry point without using the desktop clipboard.
+[Runtime evidence](https://github.com/john-cd/rust_howto/issues/2213#issuecomment-7625355454)
+
+```sh
+cargo +1.100.1 test --manifest-path bk/platform/Cargo.toml --locked -j 2 -p gui --example clipboard -- --ignored --test-threads=1
+```
+
 ### Games Group Editorial Recheck
 
 The staged Games, Game Development, and Game Engines group passed strict
