@@ -106,12 +106,12 @@ deadpool = "0.13.1"
 deadpool-postgres = { version = "0.14.2", features = [
     "serde",
 ], optional = true }
-# Keep Diesel on 2.3 because diesel-oci 0.5.1 requires the 2.3 release line.
-diesel = { version = "2.3.14", optional = true }
+# Keep Diesel and the Oracle adapter on compatible release lines.
+diesel = { version = "2.4.1", optional = true }
 # A oci database adapter for diesel
-diesel-oci = { version = "0.5.1", optional = true }
+diesel-oci = { version = "0.6.0", optional = true }
 # Migration management for diesel
-diesel_migrations = { version = "2.3.2", features = [
+diesel_migrations = { version = "2.4.0", features = [
     "sqlite",
 ], optional = true }
 # A well-maintained fork of the dotenv crate
@@ -125,7 +125,7 @@ heed = { version = "0.23.1", optional = true }
 # Provides an asynchronous AMQP client for RabbitMQ and compatible brokers.
 lapin = { version = "4.12.3", optional = true }
 # Native bindings to the libsqlite3 library
-libsqlite3-sys = { version = "0.37.0", features = ["bundled"], optional = true }
+libsqlite3-sys = { version = "0.40.0", features = ["bundled"], optional = true }
 # The official MongoDB driver for Rust
 mongodb = { version = "3.10.1", optional = true }
 # Tokio based asynchronous MySql client library.
@@ -141,7 +141,7 @@ rocksdb = { version = "0.25.0", optional = true, default-features = false, featu
     "bindgen-runtime",
 ] }
 # Pin to the newest rusqlite line compatible with SQLx 0.9 and Diesel 2.3 SQLite bindings.
-rusqlite = { version = "0.39.0", optional = true }
+rusqlite = { version = "0.43.0", optional = true }
 # An async & dynamic ORM for Rust
 sea-orm = { version = "2.0.4", optional = true }
 # A GraphQL framework for SeaORM
@@ -153,7 +153,7 @@ serde_json = { version = "1.0.154", optional = true }
 # An OCI-based (synchronous or asynchronous) interface between Rust applications and Oracle databases
 sibyl = { version = "0.7.1", features = ["blocking"], optional = true }
 # The Rust SQL Toolkit. An async, pure Rust SQL crate featuring compile-time checked queries without a DSL. Supports PostgreSQL, MySQL, and SQLite.
-sqlx = { version = "0.9.0", features = [
+sqlx = { version = "0.9.1", features = [
     "runtime-tokio",
     "sqlite",
     "macros",
