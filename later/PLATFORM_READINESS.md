@@ -61,6 +61,18 @@ entry point without using the desktop clipboard.
 cargo +1.100.1 test --manifest-path bk/platform/Cargo.toml --locked -j 2 -p gui --example clipboard -- --ignored --test-threads=1
 ```
 
+### Linux GTK counter
+
+On December 11, 2026, the ignored GTK4 counter test at `b2e335c0a` created
+its window and verified both button callbacks and label updates on J-RAZER
+Ubuntu WSL. The run used native GTK 4.14.5, Rust 1.100.1, a disposable Xvfb
+display, and an isolated D-Bus session.
+[Runtime evidence](https://github.com/john-cd/rust_howto/issues/2213#issuecomment-7625620615)
+
+```sh
+dbus-run-session -- cargo +1.100.1 test --manifest-path bk/platform/Cargo.toml --locked -j 2 -p gui --features gtk --example gtk buttons_update_the_label -- --ignored --test-threads=1
+```
+
 ### Games Group Editorial Recheck
 
 The staged Games, Game Development, and Game Engines group passed strict
