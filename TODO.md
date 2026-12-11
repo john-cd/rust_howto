@@ -14,7 +14,7 @@
 | [Maintainer decisions][decisions] | Decide the [analytics policy][analytics] and [first-edition PDF requirements][edition]. The epic also tracks external listings, NLP and DSL coverage, bookmarks, and draft selection. |
 | [Human review][review] | Select a chapter or repository file group from the epic and record the editorial decision there. |
 | [Platform and hardware validation][hosts] | Run [Wasmer Singlepass on macOS][wasmer], verify [screen-reader and backend behavior][gui], or exercise the [firmware and physical-device examples][devices]. |
-| [Code examples][examples] | Compare the client-only and embedded [SurrealDB examples][surreal] and audit their locked license graphs. |
+| [Code examples][examples] | Decide whether to retain the embedded [SurrealDB example][surreal] after the [verified WebSocket and license comparison][surreal-comparison]. |
 | [PDF accessibility][pdf] | Use the [verified full-book PDF and checksum][pdf-artifact] to check [screen-reader reading order, multi-page tables, and keyboard link access][reading]. |
 
 <!-- recommended-issue-order:end -->
@@ -36,6 +36,7 @@ examples, and Windows, macOS, and Linux checks. [Validation results][lockfile-ch
 [devices]: https://github.com/john-cd/rust_howto/issues/2355
 [examples]: https://github.com/john-cd/rust_howto/issues/2435
 [surreal]: https://github.com/john-cd/rust_howto/issues/2282
+[surreal-comparison]: https://github.com/john-cd/rust_howto/issues/2282#issuecomment-7620054294
 [pdf]: https://github.com/john-cd/rust_howto/issues/2444
 [pdf-artifact]: https://github.com/john-cd/rust_howto/issues/2454#issuecomment-7607428700
 [reading]: https://github.com/john-cd/rust_howto/issues/2454
