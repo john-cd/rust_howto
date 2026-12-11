@@ -59,6 +59,9 @@ allow = [
 ]
 confidence-threshold = 0.8
 exceptions = [
+  # The AWS Smithy CBOR dependency uses the license already accepted in bk/platform.
+  # https://github.com/john-cd/rust_howto/issues/2589
+  { crate = "minicbor@=2.3.1", allow = ["BlueOak-1.0.0"] },
   # The mathematics examples intentionally demonstrate arbitrary precision
   # through rug/GMP. Readers obtain these LGPL crates independently from
   # crates.io; the book publishes neither their sources nor linked binaries.
@@ -260,4 +263,7 @@ allow-git = [
   "https://github.com/john-cd/book_tooling",
   # Pingora is pinned to a git revision (see the `pingora` workspace dependency).
   "https://github.com/cloudflare/pingora",
+  # The PostgreSQL fixture pins a revision compatible with the book's Bollard dependencies.
+  # https://github.com/john-cd/rust_howto/issues/2589
+  "https://github.com/testcontainers/testcontainers-rs-modules-community",
 ]
