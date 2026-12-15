@@ -64,7 +64,7 @@ exceptions = [
   # The mathematics examples intentionally demonstrate arbitrary precision
   # through rug/GMP. Readers obtain these LGPL crates independently from
   # crates.io; the book publishes neither their sources nor linked binaries.
-  # Review by 2026-12-16: https://github.com/john-cd/rust_howto/issues/2283
+  # Review by 2027-01-14: https://github.com/john-cd/rust_howto/issues/2283
   { crate = "rug:=1.30.0", allow = ["LGPL-3.0-or-later"] },
   { crate = "gmp-mpfr-sys:=1.7.1", allow = ["LGPL-3.0-or-later"] },
   # The optional SurrealDB example uses kv-mem and parse to teach an embedded
@@ -100,7 +100,7 @@ exceptions = [
 ]
 
 # The upstream manifests use the deprecated LGPL-3.0+ identifier.
-# Review by 2026-12-16: https://github.com/john-cd/rust_howto/issues/2283
+# Review by 2027-01-14: https://github.com/john-cd/rust_howto/issues/2283
 [[licenses.clarify]]
 crate = "gmp-mpfr-sys:=1.7.1"
 expression = "LGPL-3.0-or-later"
@@ -112,7 +112,7 @@ expression = "LGPL-3.0-or-later"
 license-files = [{ path = "LICENSE-LGPL.md", hash = 0x3ad3d07a }]
 
 # The published manifest points to the MIT license file.
-# Review by 2026-12-16: https://github.com/john-cd/rust_howto/issues/2283
+# Review by 2027-01-14: https://github.com/john-cd/rust_howto/issues/2283
 [[licenses.clarify]]
 crate = "tokio-tungstenite-wasm:=0.9.0"
 expression = "MIT"
