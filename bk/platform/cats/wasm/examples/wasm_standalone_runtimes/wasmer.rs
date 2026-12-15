@@ -20,7 +20,9 @@ fn main() -> anyhow::Result<()> {
     )?;
     let instance = Instance::new(&mut store, &module, &imports! {})?;
     let add: TypedFunction<(i32, i32), i32> = instance.exports.get_typed_function(&store, "add")?;
-    assert_eq!(add.call(&mut store, 20, 22)?, 42);
+    let result = add.call(&mut store, 20, 22)?;
+    assert_eq!(result, 42);
+    println!("add(20, 22) = {result}");
     Ok(())
 }
 // ANCHOR_END: example

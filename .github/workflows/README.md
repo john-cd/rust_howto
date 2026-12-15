@@ -2,19 +2,19 @@
 
 # GitHub Actions workflows
 
-| File                                      | Trigger                                                                                       | Purpose                                                                                                                                                                                                                                         |
+| File | Trigger | Purpose |
 | ----------------------------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `build_deploy_book.yml`                   | push / PR to `develop`, manual, `workflow_call`                                               | Linux, in Docker. PRs: render the book and validate changed code scopes. Pushes: build and push the CI image, compile/lint/test once when required, render the book without repeating code validation, upload the Pages artifact. A manual run with `deploy_to_gh_pages` also deploys to GitHub Pages. |
-| `build_book_code_and_book_on_windows.yml` | push / PR to `develop`, manual                                                                | Native Windows build, lint and test of `bk/crates` and `tools/`, then renders the book.                                                                                                                                                         |
-| `build_book_code_on_macos.yml`            | Manual only with `run_macos` enabled | Native macOS build, lint, format check, dependency audit, and test execution for `bk/crates`.                                                                                                                                                   |
-| `build_tools.yml`                         | push / PR to `develop`, manual                                                                | Builds and tests the `tools/` workspace in the `local-tool-builder` Docker stage.                                                                                                                                                               |
-| `build_independent_workspaces.yml`        | push / PR to `develop` touching `xmpl`, `publish`, `scripts`, `.cargo`, manual                | Linux matrix over the independent `xmpl` and `publish` workspaces: format, Clippy, tests and doctests, each from its own workspace directory.                                                                                                   |
-| `check_staging_workspace.yml`             | weekly, manual                                                                                | Advisory `cargo check` of the staging workspace `later/crates`; isolated and `continue-on-error`, never a required check.                                                                                                                       |
-| `audit_dependencies.yml`                  | push / PR to `develop` touching maintained manifests, locks, or deny policies, weekly, manual | Audits every maintained Cargo dependency root with `cargo deny`; immutable Cargo fixtures under `bk/scripts` are excluded.                                                                                                                      |
-| `native_platform_examples.yml`            | FreeBSD on matching pushes, PRs or dispatch. macOS only on dispatch with `run_macos`                                | Advisory lint and test runs for native platform examples: macOS APIs and Objective-C integration on macOS, and FreeBSD APIs in a VM.                                                                                                            |
-| `test-allocator-examples.yml`             | push / PR to `develop` touching `bk/crates/cats/memory_management`, manual                    | Tests custom allocator selection (jemalloc and mimalloc) and verifies conflicting allocator feature detection on Linux.                                                                                                                         |
-| `test-postgres-example.yml`               | PR / push touching `bk/crates/cats/database`                                                  | Runs the PostgreSQL example against a service container.                                                                                                                                                                                        |
-| `clean_cache.yml`                         | manual                                                                                        | Deletes the repository's GitHub Actions caches.                                                                                                                                                                                                 |
+| `build_deploy_book.yml` | push / PR to `develop`, manual, `workflow_call` | Linux, in Docker. PRs: render the book and validate changed code scopes. Pushes: build and push the CI image, compile/lint/test once when required, render the book without repeating code validation, upload the Pages artifact. A manual run with `deploy_to_gh_pages` also deploys to GitHub Pages. |
+| `build_book_code_and_book_on_windows.yml` | push / PR to `develop`, manual | Native Windows build, lint and test of `bk/crates` and `tools/`, then renders the book. |
+| `build_book_code_on_macos.yml` | Manual only with `run_macos` enabled | Native macOS checks for `bk/crates` or the focused Wasmer Singlepass recipe. |
+| `build_tools.yml` | push / PR to `develop`, manual | Builds and tests the `tools/` workspace in the `local-tool-builder` Docker stage. |
+| `build_independent_workspaces.yml` | push / PR to `develop` touching `xmpl`, `publish`, `scripts`, `.cargo`, manual | Linux matrix over the independent `xmpl` and `publish` workspaces: format, Clippy, tests and doctests, each from its own workspace directory. |
+| `check_staging_workspace.yml` | weekly, manual | Advisory `cargo check` of the staging workspace `later/crates`; isolated and `continue-on-error`, never a required check. |
+| `audit_dependencies.yml` | push / PR to `develop` touching maintained manifests, locks, or deny policies, weekly, manual | Audits every maintained Cargo dependency root with `cargo deny`; immutable Cargo fixtures under `bk/scripts` are excluded. |
+| `native_platform_examples.yml` | FreeBSD on matching pushes, PRs or dispatch. macOS only on dispatch with `run_macos` | Advisory lint and test runs for native platform examples: macOS APIs and Objective-C integration on macOS, and FreeBSD APIs in a VM. |
+| `test-allocator-examples.yml` | push / PR to `develop` touching `bk/crates/cats/memory_management`, manual | Tests custom allocator selection (jemalloc and mimalloc) and verifies conflicting allocator feature detection on Linux. |
+| `test-postgres-example.yml` | PR / push touching `bk/crates/cats/database` | Runs the PostgreSQL example against a service container. |
+| `clean_cache.yml` | manual | Deletes the repository's GitHub Actions caches. |
 
 To deploy the book, run **Build the book code and deploy the book to GitHub Pages (Linux)** manually with
 `deploy_to_gh_pages` enabled.
@@ -24,12 +24,12 @@ workflow. Manual runs can also validate the current checkout in the published im
 
 ## Shared composite actions (`../actions`)
 
-| Action                 | Role                                                                                                                                                                                  |
+| Action | Role |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `load-pinned-versions` | Exports `RUST_VERSION`, `MDBOOK_*`, `CARGO_NEXTEST_VERSION`, `JUST_VERSION` from `.devcontainer/.env`, the single source of truth shared with the Docker image.                       |
-| `setup-rust`           | Installs the pinned stable/nightly toolchains and sccache, then restores Cargo artifact caches for the configured target/build paths. Book Tooling has a related helper; mdbook-utils owns inline setup in its Rust CI. |
-| `set-cache-scope`      | Sets `GHA_CACHE_SCOPE`, the Docker layer cache scope used by `.devcontainer/compose.ci.yaml`.                                                                                         |
-| `docker-login`         | Docker Hub login; the only place that pins `docker/login-action`.                                                                                                                     |
+| `load-pinned-versions` | Exports `RUST_VERSION`, `MDBOOK_*`, `CARGO_NEXTEST_VERSION`, `JUST_VERSION` from `.devcontainer/.env`, the single source of truth shared with the Docker image. |
+| `setup-rust` | Installs the pinned stable/nightly toolchains and sccache, then restores Cargo artifact caches for the configured target/build paths. Book Tooling has a related helper; mdbook-utils owns inline setup in its Rust CI. |
+| `set-cache-scope` | Sets `GHA_CACHE_SCOPE`, the Docker layer cache scope used by `.devcontainer/compose.ci.yaml`. |
+| `docker-login` | Docker Hub login; the only place that pins `docker/login-action`. |
 
 ## Conventions
 
@@ -69,7 +69,7 @@ The workflow has a three-hour job limit. A cold run reached tests after
 All validation steps remain enabled.
 
 Pushes containing only recognized prose changes skip Linux Rust validation; PRs still render
-and spellcheck the book. Native Windows checks follow Rust and configuration paths. Both macOS jobs require manual dispatch with `run_macos` enabled (off by default). Check GitHub Actions credits first.
+and spellcheck the book. Native Windows checks follow Rust and configuration paths. All macOS jobs require manual dispatch with `run_macos` enabled (off by default). Check GitHub Actions credits first.
 Unknown files, fixtures, manifests, toolchains and workflow changes retain full validation.
 The final Linux rendering job uses `VALIDATE_CODE=false`; this skips workspace audits, formatting,
 compilation, Clippy and tests already handled by the validation job. Book-specific audits and
@@ -138,7 +138,8 @@ Events: `workflow_dispatch`. Branch/path filters and manual defaults are defined
 
 | Job | Runs on / reuse | Dependencies | Guard | Main checks or side effects |
 | --- | --- | --- | --- | --- |
-| build-book-code-on-macos | "macos-15" | [] | Manual dispatch with `run_macos` enabled | Code checkout; Check out Book Tooling; Load pinned tool versions; Set up Rust toolchains and cache; Install Protocol Buffers compiler; Install Nextest and cargo-deny; Audit dependencies with cargo-deny (#51); Format; Fetch; Build; Clippy; Run tests and fail on process leaks |
+| singlepass | "macos-15" | [] | Manual dispatch with both `run_macos` and `singlepass_only` enabled | Log revision, OS, architecture, tool versions and Singlepass backend, check the guest output and run the locked Wasmer tests. |
+| build-book-code-on-macos | "macos-15" | [] | Manual dispatch with `run_macos` enabled and `singlepass_only` disabled | Code checkout; Check out Book Tooling; Load pinned tool versions; Set up Rust toolchains and cache; Install Protocol Buffers compiler; Install Nextest and cargo-deny; Audit dependencies with cargo-deny (#51); Format; Fetch; Build; Clippy; Run tests and fail on process leaks |
 
 ### [Build the book code and deploy the book to GitHub Pages (Linux)](build_deploy_book.yml)
 

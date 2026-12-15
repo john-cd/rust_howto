@@ -21,6 +21,10 @@ on:
         description: Use GitHub-hosted macOS runner credits for this run
         type: boolean
         default: false
+      singlepass_only:
+        description: Check only Wasmer Singlepass instead of the full book workspace
+        type: boolean
+        default: false
 
 env:
   CARGO_TERM_COLOR: always
@@ -47,7 +51,7 @@ jobs:
   # Keep compiler/profile/feature selections aligned so adjacent commands reuse outputs; retain real
   # binary generation, doctests and distinct minimum-version checks.
   build-book-code-on-macos:
-    if: github.event_name == 'workflow_dispatch' && inputs.run_macos
+    if: github.event_name == 'workflow_dispatch' && inputs.run_macos && !inputs.singlepass_only
     name: Build book code on macOS
     runs-on: macos-15
     timeout-minutes: 90
@@ -117,3 +121,39 @@ jobs:
           cargo nextest run --config-file .config/nextest.toml --workspace --all-targets --locked --cargo-profile ci --profile ci --hide-progress-bar
           cargo test --workspace --doc --locked --profile ci -- --show-output
         working-directory: bk/crates
+
+  singlepass:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_macos && inputs.singlepass_only
+    name: Wasmer Singlepass on macOS
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Load pinned tool versions
+        uses: ./.github/actions/load-pinned-versions
+      - name: Set up Rust
+        uses: ./.github/actions/setup-rust
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+          nightly: skip
+          cache-workspaces: bk/platform -> ${{ github.workspace }}/.ci/target/rust_howto/main
+          cache-key: macos-singlepass
+      - name: Verify the selected backend and guest result
+        working-directory: bk/platform
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          sw_vers
+          uname -m
+          rustc -Vv
+          cargo -V
+          args=(--locked -p wasm --features wasmer)
+          cargo tree "${args[@]}" --prefix none --color never | grep '^wasmer-compiler-singlepass v'
+          args+=(--example wasm_standalone_runtimes)
+          output=$(cargo run "${args[@]}" -- wasmer)
+          printf '%s\n' "$output"
+          [[ "$output" == 'add(20, 22) = 42' ]]
+          cargo test "${args[@]}"

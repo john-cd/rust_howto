@@ -23,7 +23,7 @@ This support snapshot was reviewed on October 29, 2026. Core Wasm execution, WAS
 
 [![wasmer][c~wasmer~docs~badge]][c~wasmer~docs]
 
-The optional `wasmer` feature uses Wasmer 7.5 with the Singlepass backend on Linux and macOS and the V8 backend on Windows. This example compiles inline WAT, instantiates a module with no imports, and calls a typed export. Its assertion checks the guest result rather than merely reporting successful instantiation.
+The optional `wasmer` feature uses Wasmer 7.6 with the Singlepass backend on Linux and macOS and the V8 backend on Windows. This example compiles inline WAT, instantiates a module with no imports, and calls a typed export. It checks the guest result and prints `add(20, 22) = 42`.
 
 ```rust,noplayground
 {{#include ../../../platform/cats/wasm/examples/wasm_standalone_runtimes/wasmer.rs:example}}
@@ -31,7 +31,14 @@ The optional `wasmer` feature uses Wasmer 7.5 with the Singlepass backend on Lin
 
 The tests check normal addition, wrapping arithmetic, and rejection of malformed WAT. The guest needs no files, network access, or WASI host implementation.
 
-On Linux or macOS, run `cargo test --locked -p wasm --example wasm_standalone_runtimes --features wasmer` from `bk/platform`. For the Windows x64 MSVC build, match the static C runtime used by the Wasmer V8 archive. Cargo may download the archive on the first build.
+On Linux or macOS, run the example and its tests from `bk/platform`.
+
+```bash
+cargo run --locked -p wasm --example wasm_standalone_runtimes --features wasmer -- wasmer
+cargo test --locked -p wasm --example wasm_standalone_runtimes --features wasmer
+```
+
+For the Windows x64 MSVC build, match the static C runtime used by the Wasmer V8 archive. Cargo may download the archive on the first build.
 
 ```powershell
 $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS = "-C target-feature=+crt-static"
