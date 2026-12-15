@@ -75,7 +75,7 @@ fn dot_wide(a: &[f32], b: &[f32]) -> f32 {
     let (ca, ra) = a[..len].as_chunks::<4>();
     let (cb, rb) = b[..len].as_chunks::<4>();
     for (x, y) in ca.iter().zip(cb) {
-        acc += f32x4::new(*x) * f32x4::new(*y);
+        acc += f32x4::from_array(*x) * f32x4::from_array(*y);
     }
     acc.reduce_add() + dot_scalar(ra, rb)
 }
