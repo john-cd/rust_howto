@@ -98,19 +98,12 @@ pub fn run() -> anyhow::Result<()> {
     main()
 }
 
-/// Opens a native window for manual testing.
+/// Tests close-event handling without opening a native window.
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    /// Opens a native window for manual testing.
-    #[test]
-    #[ignore = "opens a native window"]
-    fn test_winit_example_entry_point() {
-        main().expect("the Winit example should run successfully");
-    }
-
-    /// Closes requested asks the application to exit.
+    /// A close request exits the application, while a redraw request does not.
     #[test]
     fn close_requested_asks_the_application_to_exit() {
         assert!(should_exit(&WindowEvent::CloseRequested));

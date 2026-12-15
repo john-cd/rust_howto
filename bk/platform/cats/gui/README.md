@@ -29,6 +29,26 @@ cargo test --package gui
 
 Code examples correspond to chapters in `later/src/categories/gui` or related book sections.
 
+## Native Winit smoke test
+
+Run the standalone example from the repository root so Winit can create its
+event loop on the process main thread. On Linux, run it against an isolated
+Xvfb display with the Wayland environment removed:
+
+```sh
+just cargo build --manifest-path bk/platform/Cargo.toml --locked -p gui --example window_creation
+xvfb-run -a env -u WAYLAND_DISPLAY -u WAYLAND_SOCKET RUST_HOWTO_SMOKE_TEST=1 \
+  timeout 30s just cargo run --manifest-path bk/platform/Cargo.toml --locked -p gui \
+  --example window_creation -- winit
+```
+
+The smoke run prints `Redraw requested` and exits successfully after the first
+redraw. Run the headless close-event and CLI tests with:
+
+```sh
+just cargo test --manifest-path bk/platform/Cargo.toml --locked -p gui --example window_creation
+```
+
 ## Optional GUI paths
 
 From the repository root, run the Iced counter independently of the other
