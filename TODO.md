@@ -10,7 +10,8 @@
 
 | Area | Next action |
 | --- | --- |
-| [Dependency updates and advisories][deps] | Track the [book ZIP alerts][book-zip] while ggez requires ZIP 8.x. |
+| [Dependency updates and advisories][deps] | Track the [book ZIP alerts][book-zip] while ggez requires ZIP 8.x. Recheck the [GPU decompression dependency][gpu] and [Watt Git patch][watt] when their upstream constraints change. |
+| [License review][licenses] | Decide how to handle the [Creusot example][creusot] and recheck the exact license declarations by January 14, 2027. |
 | [Maintainer decisions][decisions] | Decide the [analytics policy][analytics] and [first-edition PDF requirements][edition]. The epic also tracks external listings, NLP and DSL coverage, bookmarks, and draft selection. |
 | [Human review][review] | Select a chapter or repository file group from the epic and record the editorial decision there. |
 | [Platform and hardware validation][hosts] | Run [Wasmer Singlepass on macOS][wasmer], verify [screen-reader and backend behavior][gui], or exercise the [firmware and physical-device examples][devices]. |
@@ -29,6 +30,10 @@ After the standalone Toasty SQLite upgrade at `dd757ff61`, `just deny` passed ac
 [deps]: https://github.com/john-cd/rust_howto/issues/2116
 [lockfile-checks]: https://github.com/john-cd/rust_howto/issues/2116#issuecomment-7612551622
 [audit-sweep]: https://github.com/john-cd/rust_howto/issues/2591#issuecomment-7620516833
+[gpu]: https://github.com/john-cd/rust_howto/issues/2604
+[watt]: https://github.com/john-cd/rust_howto/issues/2461
+[licenses]: https://github.com/john-cd/rust_howto/issues/2283
+[creusot]: https://github.com/john-cd/rust_howto/issues/2603
 [book-zip]: https://github.com/john-cd/rust_howto/issues/2402
 [decisions]: https://github.com/john-cd/rust_howto/issues/2215
 [analytics]: https://github.com/john-cd/rust_howto/issues/2409
