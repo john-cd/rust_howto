@@ -11,6 +11,9 @@ place.**
 Point your browser to [`https://john-cd.com/rust_howto`][rust-howto~website]↗ to
 read the [Rust How-to][rust-howto~website]↗ book.
 
+The proposed [ownership and borrowing workshop](docs/ownership-workshop.md)
+includes requirements, design and pilot criteria for [#2605](https://github.com/john-cd/rust_howto/issues/2605).
+
 ## Local Rust checks
 
 Install the toolchain from `rust-toolchain.toml` with `rustup show` in the
