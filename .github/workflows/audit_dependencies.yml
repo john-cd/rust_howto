@@ -29,6 +29,39 @@ on:
     branches: [develop]
     paths:
       - "bk/crates/Cargo.lock"
+      - "bk/crates/cats/authentication/sqlite_session/Cargo.lock"
+      - "bk/crates/cats/authentication/sqlite_session/Cargo.toml"
+      - "bk/crates/cats/authentication/sqlite_session/**/Cargo.toml"
+      - "bk/crates/cats/development_tools/examples/creusot_contract/Cargo.lock"
+      - "bk/crates/cats/development_tools/examples/creusot_contract/Cargo.toml"
+      - "bk/crates/cats/development_tools/examples/creusot_contract/**/Cargo.toml"
+      - "bk/crates/cats/development_tools_procedural_macro_helpers/watt_round_trip/Cargo.lock"
+      - "bk/crates/cats/development_tools_procedural_macro_helpers/watt_round_trip/Cargo.toml"
+      - "bk/crates/cats/development_tools_procedural_macro_helpers/watt_round_trip/**/Cargo.toml"
+      - "bk/crates/cats/development_tools_procedural_macro_helpers/watt_round_trip/guest/Cargo.lock"
+      - "bk/crates/cats/development_tools_procedural_macro_helpers/watt_round_trip/guest/Cargo.toml"
+      - "bk/crates/cats/development_tools_procedural_macro_helpers/watt_round_trip/guest/**/Cargo.toml"
+      - "bk/crates/gpu/image_blur/Cargo.lock"
+      - "bk/crates/gpu/image_blur/Cargo.toml"
+      - "bk/crates/gpu/image_blur/**/Cargo.toml"
+      - "bk/crates/gpu/rust_gpu_triangle/Cargo.lock"
+      - "bk/crates/gpu/rust_gpu_triangle/Cargo.toml"
+      - "bk/crates/gpu/rust_gpu_triangle/**/Cargo.toml"
+      - "bk/crates/gpu/rust_gpu_triangle/shader/Cargo.lock"
+      - "bk/crates/gpu/rust_gpu_triangle/shader/Cargo.toml"
+      - "bk/crates/gpu/rust_gpu_triangle/shader/**/Cargo.toml"
+      - "bk/crates/gpu/vendor_compute/Cargo.lock"
+      - "bk/crates/gpu/vendor_compute/Cargo.toml"
+      - "bk/crates/gpu/vendor_compute/**/Cargo.toml"
+      - "bk/crates/rust_1_100/Cargo.lock"
+      - "bk/crates/rust_1_100/Cargo.toml"
+      - "bk/crates/rust_1_100/**/Cargo.toml"
+      - "bk/platform/cats/embedded/rp2040_blinky/Cargo.lock"
+      - "bk/platform/cats/embedded/rp2040_blinky/Cargo.toml"
+      - "bk/platform/cats/embedded/rp2040_blinky/**/Cargo.toml"
+      - "bk/platform/cats/wasm/js_round_trip/Cargo.lock"
+      - "bk/platform/cats/wasm/js_round_trip/Cargo.toml"
+      - "bk/platform/cats/wasm/js_round_trip/**/Cargo.toml"
       - "bk/platform/Cargo.lock"
       - "bk/platform/Cargo.toml"
       - "bk/platform/**/Cargo.toml"
@@ -74,6 +107,39 @@ on:
     branches: [develop]
     paths:
       - "bk/crates/Cargo.lock"
+      - "bk/crates/cats/authentication/sqlite_session/Cargo.lock"
+      - "bk/crates/cats/authentication/sqlite_session/Cargo.toml"
+      - "bk/crates/cats/authentication/sqlite_session/**/Cargo.toml"
+      - "bk/crates/cats/development_tools/examples/creusot_contract/Cargo.lock"
+      - "bk/crates/cats/development_tools/examples/creusot_contract/Cargo.toml"
+      - "bk/crates/cats/development_tools/examples/creusot_contract/**/Cargo.toml"
+      - "bk/crates/cats/development_tools_procedural_macro_helpers/watt_round_trip/Cargo.lock"
+      - "bk/crates/cats/development_tools_procedural_macro_helpers/watt_round_trip/Cargo.toml"
+      - "bk/crates/cats/development_tools_procedural_macro_helpers/watt_round_trip/**/Cargo.toml"
+      - "bk/crates/cats/development_tools_procedural_macro_helpers/watt_round_trip/guest/Cargo.lock"
+      - "bk/crates/cats/development_tools_procedural_macro_helpers/watt_round_trip/guest/Cargo.toml"
+      - "bk/crates/cats/development_tools_procedural_macro_helpers/watt_round_trip/guest/**/Cargo.toml"
+      - "bk/crates/gpu/image_blur/Cargo.lock"
+      - "bk/crates/gpu/image_blur/Cargo.toml"
+      - "bk/crates/gpu/image_blur/**/Cargo.toml"
+      - "bk/crates/gpu/rust_gpu_triangle/Cargo.lock"
+      - "bk/crates/gpu/rust_gpu_triangle/Cargo.toml"
+      - "bk/crates/gpu/rust_gpu_triangle/**/Cargo.toml"
+      - "bk/crates/gpu/rust_gpu_triangle/shader/Cargo.lock"
+      - "bk/crates/gpu/rust_gpu_triangle/shader/Cargo.toml"
+      - "bk/crates/gpu/rust_gpu_triangle/shader/**/Cargo.toml"
+      - "bk/crates/gpu/vendor_compute/Cargo.lock"
+      - "bk/crates/gpu/vendor_compute/Cargo.toml"
+      - "bk/crates/gpu/vendor_compute/**/Cargo.toml"
+      - "bk/crates/rust_1_100/Cargo.lock"
+      - "bk/crates/rust_1_100/Cargo.toml"
+      - "bk/crates/rust_1_100/**/Cargo.toml"
+      - "bk/platform/cats/embedded/rp2040_blinky/Cargo.lock"
+      - "bk/platform/cats/embedded/rp2040_blinky/Cargo.toml"
+      - "bk/platform/cats/embedded/rp2040_blinky/**/Cargo.toml"
+      - "bk/platform/cats/wasm/js_round_trip/Cargo.lock"
+      - "bk/platform/cats/wasm/js_round_trip/Cargo.toml"
+      - "bk/platform/cats/wasm/js_round_trip/**/Cargo.toml"
       - "bk/platform/Cargo.lock"
       - "bk/platform/Cargo.toml"
       - "bk/platform/**/Cargo.toml"
@@ -215,6 +281,28 @@ jobs:
           - workspace: bk/platform/cats/gui/vizia
             config: bk/platform/deny.toml
           - workspace: bk/platform/cats/wasm/examples/wasm_standalone_runtimes/components/guest
+            config: bk/platform/deny.toml
+          - workspace: bk/crates/cats/authentication/sqlite_session
+            config: bk/crates/deny.toml
+          - workspace: bk/crates/cats/development_tools/examples/creusot_contract
+            config: bk/crates/deny.toml
+          - workspace: bk/crates/cats/development_tools_procedural_macro_helpers/watt_round_trip
+            config: bk/crates/deny.toml
+          - workspace: bk/crates/cats/development_tools_procedural_macro_helpers/watt_round_trip/guest
+            config: bk/crates/deny.toml
+          - workspace: bk/crates/gpu/image_blur
+            config: bk/crates/deny.toml
+          - workspace: bk/crates/gpu/rust_gpu_triangle
+            config: bk/crates/deny.toml
+          - workspace: bk/crates/gpu/rust_gpu_triangle/shader
+            config: bk/crates/deny.toml
+          - workspace: bk/crates/gpu/vendor_compute
+            config: bk/crates/deny.toml
+          - workspace: bk/crates/rust_1_100
+            config: bk/crates/deny.toml
+          - workspace: bk/platform/cats/embedded/rp2040_blinky
+            config: bk/platform/deny.toml
+          - workspace: bk/platform/cats/wasm/js_round_trip
             config: bk/platform/deny.toml
           - workspace: publish
             config: bk/crates/deny.toml

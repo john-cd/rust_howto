@@ -110,6 +110,12 @@ repository-level Actions enable/disable settings remain independent of these tra
 
 ### [Audit dependencies](audit_dependencies.yml)
 
+The main book workspace has a dedicated job. The other Cargo roots use a matrix and the
+policy of their owning workspace. These checks inspect dependencies without running examples
+or requiring GPU or embedded hardware. Keep both trigger lists, the matrix, the Cargo entries
+in Dependabot and the `repo-audit` inventory aligned. Immutable fixtures under `bk/scripts`
+stay outside the audit.
+
 Events: `push, pull_request, schedule, workflow_dispatch`. Branch/path filters and manual defaults are defined in the linked file.
 
 | Job | Runs on / reuse | Dependencies | Guard | Main checks or side effects |

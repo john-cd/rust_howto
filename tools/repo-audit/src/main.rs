@@ -82,7 +82,7 @@ const LINT_TARGETS: [LintTarget; 5] = [
 ];
 
 /// A Cargo workspace and the policy file used to audit it.
-const AUDITED_WORKSPACES: [(&str, &str); 12] = [
+const AUDITED_WORKSPACES: [(&str, &str); 23] = [
     ("bk/crates", "bk/crates/deny.toml"),
     ("bk/platform", "bk/platform/deny.toml"),
     (
@@ -102,6 +102,38 @@ const AUDITED_WORKSPACES: [(&str, &str); 12] = [
     ("bk/platform/cats/gui/vizia", "bk/platform/deny.toml"),
     (
         "bk/platform/cats/wasm/examples/wasm_standalone_runtimes/components/guest",
+        "bk/platform/deny.toml",
+    ),
+    (
+        "bk/crates/cats/authentication/sqlite_session",
+        "bk/crates/deny.toml",
+    ),
+    (
+        "bk/crates/cats/development_tools/examples/creusot_contract",
+        "bk/crates/deny.toml",
+    ),
+    (
+        "bk/crates/cats/development_tools_procedural_macro_helpers/watt_round_trip",
+        "bk/crates/deny.toml",
+    ),
+    (
+        "bk/crates/cats/development_tools_procedural_macro_helpers/watt_round_trip/guest",
+        "bk/crates/deny.toml",
+    ),
+    ("bk/crates/gpu/image_blur", "bk/crates/deny.toml"),
+    ("bk/crates/gpu/rust_gpu_triangle", "bk/crates/deny.toml"),
+    (
+        "bk/crates/gpu/rust_gpu_triangle/shader",
+        "bk/crates/deny.toml",
+    ),
+    ("bk/crates/gpu/vendor_compute", "bk/crates/deny.toml"),
+    ("bk/crates/rust_1_100", "bk/crates/deny.toml"),
+    (
+        "bk/platform/cats/embedded/rp2040_blinky",
+        "bk/platform/deny.toml",
+    ),
+    (
+        "bk/platform/cats/wasm/js_round_trip",
         "bk/platform/deny.toml",
     ),
     ("publish", "bk/crates/deny.toml"),
@@ -342,7 +374,10 @@ fn audit_workflow_paths(root: &Path) -> Result<ExitCode> {
         .with_context(|| format!("could not read {}", workflow_path.display()))?;
     let paths = trigger_paths(&workflow)
         .with_context(|| format!("could not parse {}", workflow_path.display()))?;
-    let problems = missing_workflow_paths(&paths);
+    let dependabot = fs::read_to_string(root.join(".github/dependabot.yml"))
+        .context("could not read .github/dependabot.yml")?;
+    let mut problems = missing_workflow_paths(&paths);
+    problems.extend(inventory_problems(&workflow, &dependabot)?);
     if problems.is_empty() {
         println!("dependency-audit workflow covers all configured workspaces");
         return Ok(ExitCode::SUCCESS);
@@ -351,6 +386,60 @@ fn audit_workflow_paths(root: &Path) -> Result<ExitCode> {
         eprintln!("{problem}");
     }
     Ok(ExitCode::FAILURE)
+}
+
+/// Checks the advisory matrix and Cargo update list independently of event filters.
+///
+/// # Errors
+///
+/// Returns an error for malformed YAML or missing inventory fields.
+fn inventory_problems(workflow: &str, dependabot: &str) -> Result<Vec<String>> {
+    let workflow: Value = serde_yaml_ng::from_str(workflow)?;
+    let updates: Value = serde_yaml_ng::from_str(dependabot)?;
+    let matrix = workflow["jobs"]["cargo-deny-other"]["strategy"]["matrix"]["include"]
+        .as_sequence()
+        .context("missing cargo-deny-other matrix")?;
+    let directories = updates["updates"]
+        .as_sequence()
+        .context("missing Dependabot updates")?
+        .iter()
+        .find(|entry| entry["package-ecosystem"].as_str() == Some("cargo"))
+        .and_then(|entry| entry["directories"].as_sequence())
+        .context("missing Cargo directories in Dependabot")?;
+    let mut problems = Vec::new();
+    let mut policies = BTreeMap::new();
+    for row in matrix {
+        let workspace = row["workspace"]
+            .as_str()
+            .context("missing matrix workspace")?;
+        let config = row["config"].as_str().context("missing matrix config")?;
+        if policies.insert(workspace, config).is_some() {
+            problems.push(format!("duplicate matrix workspace {workspace}"));
+        }
+    }
+    let mut roots = BTreeSet::new();
+    for directory in directories {
+        let path = directory.as_str().context("invalid Cargo directory")?;
+        if !roots.insert(path) {
+            problems.push(format!("duplicate Dependabot directory {path}"));
+        }
+    }
+    for (workspace, policy) in AUDITED_WORKSPACES {
+        // The primary book has its own required job outside the advisory matrix.
+        if workspace != "bk/crates" && policies.remove(workspace) != Some(policy) {
+            problems.push(format!("matrix needs {workspace} with {policy}"));
+        }
+        if !roots.remove(format!("/{workspace}").as_str()) {
+            problems.push(format!("Dependabot needs /{workspace}"));
+        }
+    }
+    for workspace in policies.keys() {
+        problems.push(format!("unexpected matrix workspace {workspace}"));
+    }
+    for directory in roots {
+        problems.push(format!("unexpected Dependabot directory {directory}"));
+    }
+    Ok(problems)
 }
 
 /// Parses trigger path filters from the workflow's `push` and `pull_request` event mappings.
@@ -431,6 +520,36 @@ mod tests {
     use super::*;
 
     const AUDIT_WORKFLOW: &str = include_str!("../../../.github/workflows/audit_dependencies.yml");
+    const DEPENDABOT: &str = include_str!("../../../.github/dependabot.yml");
+
+    /// Path filters alone cannot compensate for a missing job or a mismatched policy.
+    #[test]
+    fn inventory_rejects_missing_or_misconfigured_jobs() -> Result<()> {
+        let row = "          - workspace: bk/crates/gpu/image_blur\n            config: bk/crates/deny.toml";
+        let workflow = AUDIT_WORKFLOW.replace("\r\n", "\n");
+        for replacement in [
+            String::new(),
+            row.replace("bk/crates/deny", "bk/platform/deny"),
+        ] {
+            let changed = workflow.replace(row, &replacement);
+            assert_eq!(
+                inventory_problems(&changed, DEPENDABOT)?,
+                ["matrix needs bk/crates/gpu/image_blur with bk/crates/deny.toml"]
+            );
+        }
+        Ok(())
+    }
+
+    /// A missing update root must fail even with a complete audit matrix.
+    #[test]
+    fn inventory_rejects_missing_update_directory() -> Result<()> {
+        let changed = DEPENDABOT.replace("      - /bk/crates/gpu/image_blur", "");
+        assert_eq!(
+            inventory_problems(AUDIT_WORKFLOW, &changed)?,
+            ["Dependabot needs /bk/crates/gpu/image_blur"]
+        );
+        Ok(())
+    }
 
     /// Replaces the Rust lint tables while retaining comments before the next manifest table.
     #[test]
@@ -513,6 +632,7 @@ mod tests {
     #[test]
     fn committed_audit_workflow_covers_every_configured_path() -> Result<()> {
         let paths = trigger_paths(AUDIT_WORKFLOW)?;
+        assert!(inventory_problems(AUDIT_WORKFLOW, DEPENDABOT)?.is_empty());
         assert!(missing_workflow_paths(&paths).is_empty());
         Ok(())
     }
