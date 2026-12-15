@@ -62,7 +62,6 @@ confidence-threshold = 0.8
 exceptions = [
   # egui bundles the Ubuntu and Hack fonts (SIL OFL 1.1 and the Ubuntu Font License) in this crate.
   # Review by 2027-01-14: https://github.com/john-cd/rust_howto/issues/2283
-  { crate = "epaint_default_fonts:=0.34.3", allow = ["OFL-1.1", "Ubuntu-font-1.0"] },
   { crate = "epaint_default_fonts:=0.36.2", allow = ["OFL-1.1", "Ubuntu-font-1.0"] },
   { crate = "epaint_default_fonts:=0.37.0", allow = ["OFL-1.1", "Ubuntu-font-1.0"] },
   # The optional Slint examples use the upstream royalty-free license option.
