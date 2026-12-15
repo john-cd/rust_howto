@@ -8,6 +8,7 @@
 # explicitly overridden.
 # Cost boundary: path filters avoid provisioning this workflow for unrelated changes; include shared
 # scripts, pins and manifests when its inputs change.
+# Hosted macOS requires explicit approval via the run_macos dispatch input.
 # Run policy: newer runs replace obsolete validation in the same group.
 # Access: workflow token permissions are {"contents": "read"}; job-level overrides below own any
 # elevated access.
@@ -41,6 +42,11 @@ on:
       - ".github/actions/**"
       - ".devcontainer/.env"
   workflow_dispatch:
+    inputs:
+      run_macos:
+        description: Use GitHub-hosted macOS runner credits for this run
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -63,6 +69,7 @@ jobs:
   # Keep compiler/profile/feature selections aligned so adjacent commands reuse outputs; retain real
   # binary generation, doctests and distinct minimum-version checks.
   macos:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_macos
     name: macOS APIs and Objective-C (advisory)
     runs-on: macos-15
     timeout-minutes: 45
