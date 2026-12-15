@@ -68,7 +68,7 @@ runs:
         cargo --version
 
     - name: Install compiler cache
-      uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83
+      uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579
       with:
         tool: sccache@0.19.0
     - name: Cache Cargo artifacts
