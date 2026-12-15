@@ -2,40 +2,80 @@
 
 # Ownership and borrowing workshop
 
-Proposal [#2605](https://github.com/john-cd/rust_howto/issues/2605)
+**45 minutes · one prepared checkout per learner · no network during the exercise**
 
-Use [Ownership and Borrowing](../bk/src/language/ownership_and_borrowing.md) and
-[Slices](../bk/src/language/slices.md) as prerequisites.
+Read [Ownership and Borrowing](../bk/src/language/ownership_and_borrowing.md) and
+[Slices](../bk/src/language/slices.md) first. You will repair a move, borrow a word,
+then reuse the same idea on a list of readings.
 
-## Requirements
+## Prepare before the session
 
-A team lead should be able to run a 45-minute offline exercise using the published ownership and
-slices chapters. Supply a prepared starter, optional hints, a separate worked solution and a
-short scoring guide. Keep the existing chapters freely usable without registration.
+Use a fresh checkout with its pinned submodules, Just, Bash (Git Bash on Windows),
+the [pinned Rust toolchain](../rust-toolchain.toml) and a native linker installed.
+Run the commands from the repository root. Set up each machine before going offline.
 
-Learners repair a moved-value error, return a borrowed token without allocation and handle empty
-input. They then transfer the technique to a slice of records. A facilitator checks that each
-learner can explain why the result remains valid and use the original owner again.
+```sh
+just ownership verify
+just ownership prepare
+just ownership
+```
 
-**Acceptance example.** Given a string containing `blue sky`, the solution returns a slice for
-`blue` and leaves the string usable. Empty or whitespace-only input returns no token. The
-prepared starter fails for the expected ownership reason, while the solution passes the shared
-checks offline.
+The first command must report the starter's `E0382` and four passing solution tests.
+The second copies the [starter](../workshops/ownership/starter/exercise.rs.in) to
+`workshops/ownership/learner/exercise.rs`. It refuses to overwrite an existing
+learner directory. The third command checks your copy and should fail with
+`use of moved value` until you make your first repair. Save a copy of your work
+outside the checkout before cleaning ignored files.
 
-**Proposed pilot.** Run one session with five learners. Record independent transfer-task
-completion, time and hints used. Ask the team lead whether they would book a second facilitated
-session before extending the curriculum.
+## Exercise
 
-## Proposed design
+Edit only `workshops/ownership/learner/exercise.rs`. Run `just ownership` after
+each change. Keep the public signatures and [shared checks](../workshops/ownership/checks.rs)
+unchanged. Use the standard library. Avoid cloning, collecting, leaking memory
+and allocating new strings or vectors.
 
-Keep the book chapter as the concept reference. Put the starter and solution in separate
-exercise directories with one shared test suite. Ship the broken starter as a fixture copied to
-a temporary learner workspace. Use only the standard library and the documented toolchain.
+| Minutes | Task | Evidence |
+| --- | --- | --- |
+| 0–5 | Run the starter. Identify which call takes ownership of the message. | Explain why the later use fails. |
+| 5–15 | Repair `inspect`. Return the original string and its byte count. | `café` takes five UTF-8 bytes. The caller can append a character. |
+| 15–25 | Implement `first_token`. Skip leading whitespace and stop at the next whitespace character. | `blue sky` gives `Some("blue")`. Empty or whitespace-only input gives `None`. |
+| 25–38 | Without hints, implement `valid_prefix` for sensor readings. Stop at the first invalid record. | For valid, invalid, valid, return just the first record. Also handle empty, all-valid and invalid-first input. |
+| 38–45 | Explain each return value to a partner. | Identify the owner, when the borrow ends and why a later mutation is safe. |
 
-Use a string token selector for the guided task and a slice of records for transfer. Check empty
-and nonempty input, the borrowed return signature and reuse of the original owner. Grade the
-learner's explanation of who owns the result separately from test completion.
+## Optional hints
 
-A scoped Just recipe prepares the workspace and runs the same checks for the solution and
-learner submission. Provide printable facilitation notes. Keep accounts, telemetry and payment
-infrastructure outside the pilot.
+Read one hint at a time. Try the transfer task independently before reading the last hint.
+
+1. Does a function need to own a string to measure its length? Change the private helper and its call together.
+2. A string's whitespace iterator yields borrowed words. Its first item is already optional.
+3. Find the position of the first invalid record. If there is none, the end of the slice is the right boundary. Borrow the range before that boundary.
+
+## Facilitator notes
+
+Keep the [worked solution](../workshops/ownership/solution/exercise.rs) separate
+until the debrief. Run `just ownership solution` to check it without changing
+the learner's file. The helper borrows only during the call, so the owner can
+move into the returned tuple. The word and the prefix both borrow storage from
+the caller. After the last use of a shared borrow, the caller can mutate its data.
+
+Award one point for each item. Record reasoning separately from the automated result.
+
+- The original owner is returned intact with its byte count.
+- The first token borrows from the input and handles Unicode whitespace and empty input.
+- The prefix borrows the correct contiguous records, including the boundary cases.
+- The learner explains the ownership and lifetime of both returned slices.
+
+Inspect the implementation for unnecessary allocations. The tests check addresses
+and reuse of the owner, but cannot detect every temporary allocation.
+
+For the [five-learner pilot](https://github.com/john-cd/rust_howto/issues/2605),
+print this table. Record anonymous results, keep timing and hints separate from the
+score, and ask the team lead whether they would book a second session.
+
+| Learner | Transfer completed independently? | Minutes | Hints used | Tests / 3 points | Explanation / 1 point |
+| --- | --- | --- | --- | --- | --- |
+| A | | | | | |
+| B | | | | | |
+| C | | | | | |
+| D | | | | | |
+| E | | | | | |

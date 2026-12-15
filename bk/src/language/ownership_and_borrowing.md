@@ -120,6 +120,13 @@ The same applies to mutable references:
 
 - [Rust Re-borrowing and Memory Safety][blog~rust-re-borrowing-and-memory-safety]↗.
 
+## Practice borrowing {#practice-borrowing}
+
+Try the [45-minute offline workshop][rust-howto~ownership-workshop]↗.
+Repair a moved value, borrow the first word of a message, then apply the same
+idea to a slice of sensor readings. The starter and worked solution share the
+same tests. Review [Slices](slices.md) before the final task.
+
 ## Related Topics {#related-topics .skip}
 
 - [[lifetimes | Lifetimes]].

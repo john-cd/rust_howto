@@ -11,8 +11,8 @@ place.**
 Point your browser to [`https://john-cd.com/rust_howto`][rust-howto~website]↗ to
 read the [Rust How-to][rust-howto~website]↗ book.
 
-The proposed [ownership and borrowing workshop](docs/ownership-workshop.md)
-includes requirements, design and pilot criteria for [#2605](https://github.com/john-cd/rust_howto/issues/2605).
+Practice with the [45-minute ownership and borrowing workshop](docs/ownership-workshop.md).
+Run `just ownership verify` to check the starter and worked solution offline.
 
 ## Local Rust checks
 

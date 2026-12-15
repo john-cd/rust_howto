@@ -1325,6 +1325,7 @@
 [rust-howto~license~repo]: https://github.com/john-cd/rust_howto/blob/develop/LICENSE
 [rust-howto~mdbook-scrub~repo]: https://github.com/john-cd/rust_howto/tree/develop/tools/mdbook-scrub
 [rust-howto~new-issue]: https://github.com/john-cd/rust_howto/issues/new
+[rust-howto~ownership-workshop]: https://github.com/john-cd/rust_howto/blob/develop/docs/ownership-workshop.md
 [rust-howto~publish~repo]: https://github.com/john-cd/rust_howto/tree/develop/publish
 [rust-howto~readme~repo]: https://github.com/john-cd/rust_howto/blob/develop/README.md
 [rust-howto~repo]: https://github.com/john-cd/rust_howto

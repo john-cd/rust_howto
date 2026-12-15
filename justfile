@@ -15,6 +15,12 @@ set shell := ["bash", "-uc"]
 set windows-shell := ["C:/Program Files/Git/bin/bash.exe", "-uc"]
 set quiet
 
+[unix]
+set script-interpreter := ["bash", "-eu"]
+
+[windows]
+set script-interpreter := ["C:/Program Files/Git/bin/bash.exe", "-eu"]
+
 # ---- Task aliases -----------------------------------------------------------
 
 # Uniform task names (short aliases). The aggregate tasks run in every workspace.
@@ -133,6 +139,44 @@ mod publish
 mod tools
 # Additional examples
 mod xmpl
+
+# ---- Ownership workshop -----------------------------------------------------
+
+# Prepare an editable starter or run the offline ownership checks.
+[script]
+ownership mode="check":
+    set -euo pipefail
+    cd workshops/ownership
+    mode={{ quote(mode) }}
+    case "$mode" in
+      prepare)
+        mkdir learner
+        cp starter/exercise.rs.in learner/exercise.rs
+        echo 'Edit workshops/ownership/learner/exercise.rs, then run just ownership.'
+        exit 0 ;;
+      check) source=learner/exercise.rs ;;
+      solution) source=solution/exercise.rs ;;
+      verify) source=starter/exercise.rs.in ;;
+      *) echo 'Use prepare, check, solution or verify.' >&2; exit 2 ;;
+    esac
+    mkdir -p "$CARGO_TARGET_DIR"
+    scratch=$(mktemp -d "$CARGO_TARGET_DIR/ownership.XXXXXXXX")
+    trap 'rm -rf -- "$scratch"' EXIT
+    cp checks.rs "$scratch/"
+    cp "$source" "$scratch/exercise.rs"
+    compile() {
+      rustc --edition 2024 --test "$scratch/checks.rs" -o "$scratch/checks.exe"
+    }
+    if [[ "$mode" == verify ]]; then
+      if compile 2>"$scratch/errors"; then
+        echo 'Expected the starter to fail with E0382.' >&2
+        exit 1
+      fi
+      grep -F 'error[E0382]' "$scratch/errors" || { cat "$scratch/errors" >&2; exit 1; }
+      cp solution/exercise.rs "$scratch/exercise.rs"
+    fi
+    compile
+    "$scratch/checks.exe"
 
 # ---- Git hooks --------------------------------------------------------------
 
