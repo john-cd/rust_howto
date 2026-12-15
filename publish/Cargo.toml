@@ -26,7 +26,7 @@ cargo_toml = "1.0.1"
 
 [dev-dependencies]
 # A native Rust encoder and decoder of TOML-formatted files and streams. Provides implementations of the standard Serialize/Deserialize traits for...
-toml = "1.2.1"
+toml = "1.2.3"
 
 [lints.rust]
 # Prohibit unsafe code blocks across the workspace unless explicitly audited

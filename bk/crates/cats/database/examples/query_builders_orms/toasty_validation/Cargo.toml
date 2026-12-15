@@ -9,11 +9,11 @@ publish = false
 
 [dependencies]
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # An async ORM for Rust supporting SQL and NoSQL databases
 toasty = { version = "0.12.0", default-features = false, features = ["sqlite"] }
 # Runtime and entrypoint macro required by the reused asynchronous example.
-tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread"] }
 
 # Validate the optional Toasty example and its bundled SQLite in an independent
 # dependency graph.

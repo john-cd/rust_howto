@@ -24,7 +24,7 @@ test = true
 
 [dependencies]
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 # A simple and fast 3D math library for games and graphics
 glam = "0.34.3"
 # 2 dimensional collision detection library in Rust.

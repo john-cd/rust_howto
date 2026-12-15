@@ -53,15 +53,15 @@ any_spawner = { version = "0.3.0", features = ["tokio"] }
 
 ## General
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # the BLAKE3 hash function
-blake3 = { version = "1.8.7", optional = true }
+blake3 = { version = "1.8.9", optional = true }
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 # HTTP requests library for WASM Apps
 gloo-net = "0.7.0"
 # Convenience crate for working with local and session storage in browser
-gloo-storage = "0.4.0"
+gloo-storage = "0.4.1"
 # Icon data from free icon libraries.
 icondata = { version = "0.7.0", default-features = false, features = ["lucide"] }
 # Bindings for all JS global objects and functions in all JS environments like Node.js and browsers, built on `#[wasm_bindgen]` using the...
@@ -71,27 +71,27 @@ leptos = { version = "0.8.23", features = ["ssr"] }
 # Router for the Leptos web framework.
 leptos_router = { version = "0.8.17", features = ["ssr"] }
 # A Protocol Buffers implementation for the Rust Language.
-prost = "0.14.5"
+prost = "0.14.6"
 # A generic serialization/deserialization framework
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 # A JSON serialization file format
-serde_json = "1.0.154"
+serde_json = "1.0.157"
 # An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.
-tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread"] }
 # A gRPC over HTTP/2 implementation focused on high performance, interoperability, and flexibility.
-tonic = "0.14.9"
+tonic = "0.14.10"
 # Prost codec implementation for tonic
-tonic-prost = "0.14.9"
+tonic-prost = "0.14.10"
 # Easy support for interacting between JS and Rust.
 wasm-bindgen = "0.2.130"
 # A simple event-driven library for parsing WebAssembly binary files.
 wasmparser = "0.263.0"
 # High-level API to expose the Wasmtime runtime
-wasmtime = { version = "50.0.1", optional = true } # Heavy compile
+wasmtime = { version = "50.0.4", optional = true } # Heavy compile
 # WASI implementation in Rust
-wasmtime-wasi = { version = "50.0.1", optional = true } # WASI for components
+wasmtime-wasi = { version = "50.0.4", optional = true } # WASI for components
 # Rust parser for the WebAssembly Text format, WAT
-wat = "1.263.0"
+wat = "1.264.0"
 # Bindings for all Web APIs, a procedurally generated crate from WebIDL
 web-sys = { version = "0.3.107", features = ["Window"] }
 # A framework for creating reliable and efficient web applications
@@ -103,11 +103,11 @@ wasmtime = ["dep:wasmtime", "dep:wasmtime-wasi", "dep:blake3"]
 
 [target.'cfg(target_os = "windows")'.dependencies]
 # Executes WebAssembly modules in an embeddable, configurable runtime.
-wasmer = { version = "7.5.0", default-features = false, features = ["wat", "v8-default"], optional = true }
+wasmer = { version = "7.6.0", default-features = false, features = ["wat", "v8-default"], optional = true }
 
 [target.'cfg(not(target_os = "windows"))'.dependencies]
 # Executes WebAssembly modules in an embeddable, configurable runtime.
-wasmer = { version = "7.5.0", default-features = false, features = ["wat", "singlepass"], optional = true }
+wasmer = { version = "7.6.0", default-features = false, features = ["wat", "singlepass"], optional = true }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 # Native Serde adapter for wasm-bindgen

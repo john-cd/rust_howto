@@ -85,17 +85,17 @@ test = true
 
 [dependencies]
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # A async Rust NATS client
 async-nats = { version = "0.52.0", optional = true }
 # Library for reading/writing numbers in big-endian and little-endian.
-byteorder = "1.5.0"
+byteorder = "1.5.1"
 # Encodes and decodes the native Cassandra database wire protocol.
 cassandra-protocol = { version = "5.0.0", optional = true }
 # Async Cassandra DB driver written in Rust
 cdrs-tokio = { version = "10.0.0", features = ["derive"], optional = true }
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 # Layered configuration system for Rust applications.
 config = "0.15.27"
 # Generated database query bindings produced by Cornucopia.
@@ -123,19 +123,19 @@ futures = "0.3.34"
 # A fully typed LMDB (mdb.master) wrapper with minimum overhead
 heed = { version = "0.23.1", optional = true }
 # Provides an asynchronous AMQP client for RabbitMQ and compatible brokers.
-lapin = { version = "4.12.3", optional = true }
+lapin = { version = "4.13.0", optional = true }
 # Native bindings to the libsqlite3 library
 libsqlite3-sys = { version = "0.40.0", features = ["bundled"], optional = true }
 # The official MongoDB driver for Rust
-mongodb = { version = "3.10.1", optional = true }
+mongodb = { version = "3.11.0", optional = true }
 # Tokio based asynchronous MySql client library.
 mysql_async = { version = "0.37.1", default-features = false, features = ["default-rustls"], optional = true } # Asynchronous MySQL and MariaDB driver.
 # Connects Rust applications to Oracle databases using the OCI client interface.
 oracle = { version = "0.6.3", optional = true }
 # A native, synchronous PostgreSQL client
-postgres = { version = "0.19.14", optional = true }
+postgres = { version = "0.19.15", optional = true }
 # Redis driver for Rust.
-redis = { version = "1.8.2", optional = true }
+redis = { version = "1.8.5", optional = true }
 # Rust wrapper for Facebook's RocksDB embeddable database
 rocksdb = { version = "0.25.0", optional = true, default-features = false, features = [
     "bindgen-runtime",
@@ -147,9 +147,9 @@ sea-orm = { version = "2.0.4", optional = true }
 # A GraphQL framework for SeaORM
 seaography = { version = "=2.0.0-rc.9", optional = true }
 # A generic serialization/deserialization framework
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 # A JSON serialization file format
-serde_json = { version = "1.0.154", optional = true }
+serde_json = { version = "1.0.157", optional = true }
 # An OCI-based (synchronous or asynchronous) interface between Rust applications and Oracle databases
 sibyl = { version = "0.7.1", features = ["blocking"], optional = true }
 # The Rust SQL Toolkit. An async, pure Rust SQL crate featuring compile-time checked queries without a DSL. Supports PostgreSQL, MySQL, and SQLite.
@@ -166,15 +166,15 @@ tiberius = { version = "0.13.0", default-features = false, features = [
     "tds73",
 ], optional = true }
 # An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.
-tokio = { version = "1.54.1", features = ["macros", "net", "rt-multi-thread", "time"] }
+tokio = { version = "1.54.2", features = ["macros", "net", "rt-multi-thread", "time"] }
 # A native, asynchronous PostgreSQL client
-tokio-postgres = { version = "0.7.18", optional = true }
+tokio-postgres = { version = "0.7.19", optional = true }
 # Additional utilities for working with Tokio.
 tokio-util = { version = "0.7.20", features = ["compat"] }
 # URL library for Rust, based on the WHATWG URL Standard
 url = "2.5.9" # Validate Elasticsearch endpoints and their security policy.
 # A library to generate and parse UUIDs.
-uuid = { version = "1.29.2", features = ["v4"] }
+uuid = { version = "1.29.3", features = ["v4"] }
 
 [features]
 # default = []

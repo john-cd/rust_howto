@@ -48,9 +48,9 @@ syn = { version = "3.0.10", features = ["full"] }
 
 [dev-dependencies]
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 # Macros for all your token pasting needs
 paste = "1.0.15"
 # A minimal `syn` syntax tree pretty-printer

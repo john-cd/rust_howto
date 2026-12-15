@@ -24,7 +24,7 @@ test = true
 
 [dependencies]
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 
 [target.'cfg(target_os = "windows")'.dependencies]
 # Raw FFI bindings for all of Windows API.

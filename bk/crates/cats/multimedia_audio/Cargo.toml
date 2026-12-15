@@ -33,7 +33,7 @@ path = "examples/spectrum.rs"
 test = true
 
 [dependencies]
-clap = "4.6.7"
+clap = "4.6.10"
 # Keep cpal at 0.17.1 and rodio on 0.22: cpal 0.17.2+ uses alsa-sys 0.4, which conflicts with the 0.3 line used by Bevy and Fyrox.
 # Low-level cross-platform audio I/O library.
 cpal = "=0.17.1"
@@ -42,11 +42,11 @@ hound = "3.5.1"
 # Render a mono source as binaural stereo from a head-related impulse response sphere.
 hrtf = "0.10.0"
 # A cross-platform, realtime MIDI processing library, inspired by RtMidi.
-midir = "0.11.1"
+midir = "0.11.2"
 # Audio playback and recording library
 rodio = "0.22.2"
 # Resample audio buffers between sample rates.
-rubato = "5.0.1"
+rubato = "5.1.1"
 
 # FFT planning and portable SIMD dispatch for offline spectral analysis.
 rustfft = "6.4.1"

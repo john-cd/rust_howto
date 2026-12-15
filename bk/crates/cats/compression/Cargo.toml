@@ -33,31 +33,31 @@ test = true
 
 [dependencies]
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # Adaptors between compression crates and Rust's modern asynchronous IO types.
-async-compression = { version = "0.4.52", features = ["tokio", "gzip"] }
+async-compression = { version = "0.4.54", features = ["tokio", "gzip"] }
 # Tokio adapter for async ZIP I/O; the example writes stored entries without a codec.
 async_zip = { version = "0.0.19", features = ["tokio"] }
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 # DEFLATE compression and decompression exposed as Read/BufRead/Write streams. Supports miniz_oxide and multiple zlib implementations. Supports...
 flate2 = "1.1.11"
 # Futures, streams, and async I/O combinators
-futures-lite = "2.6.1"
+futures-lite = "2.7.0"
 # A Rust implementation of a TAR file reader and writer. This library does not currently handle compression, but it is abstract over all I/O...
-tar = "0.4.46"
+tar = "0.4.47"
 # An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.
-tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "fs", "io-util", "io-std"] }
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread", "fs", "io-util", "io-std"] }
 # Additional utilities for working with Tokio.
 tokio-util = { version = "0.7.20", features = ["compat"] }
 # Library to support the reading and writing of zip files.
-zip = "9.6.0"
+zip = "9.9.0"
 
 [dev-dependencies]
 # Creates automatically cleaned temporary directories and files for the examples.
 tempfile = "3.27.0"
 # Zstandard streaming encoder and decoder used by the stream example.
-zstd = "0.14.4"
+zstd = "0.14.5"
 
 [lints]
 workspace = true

@@ -52,16 +52,16 @@ test = true
 [dependencies]
 ## General
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # Pure Rust implementation of the Argon2 password hashing function with support for the Argon2d, Argon2i, and Argon2id algorithmic variants
 argon2 = "0.6.0"
 # HTTP routing and request handling library that focuses on ergonomics and modularity
 axum = { version = "0.8.9", features = ["form"] }
 # User identification, authentication, and authorization for Axum.
 axum-login = "0.19.0"
-clap = "4.6.7"
+clap = "4.6.10"
 # A small cross-platform library for retrieving random data from system source
-getrandom = "0.4.3" # Generate random CSRF tokens.
+getrandom = "0.4.4" # Generate random CSRF tokens.
 # Combinators and adapters for HTTP request or response bodies.
 http-body-util = "0.1.5"
 # Create and decode JWTs in a strongly typed way.
@@ -77,20 +77,20 @@ password-auth = "2.0.0"
 # Higher level HTTP client library
 reqwest = { version = "0.13.5", features = ["blocking"] }
 # A generic serialization/deserialization framework
-serde = "1.0.229"
+serde = "1.0.230"
 # A JSON serialization file format
-serde_json = "1.0.154"
+serde_json = "1.0.157"
 # An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.
-tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] } # Run the asynchronous Axum tests.
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread"] } # Run the asynchronous Axum tests.
 # Tower is a library of modular and reusable components for building robust clients and servers.
 tower = { version = "0.5.3", features = ["util"] } # Exercise routes without opening a socket.
 # Session middleware with in-memory storage; use the same series as axum-login's session-layer types.
 tower-sessions = { version = "0.15.0", features = ["memory-store"] }
 # Pinned to the stable 0.5 line; 0.6 is published only as a development pre-release.
 # Webauthn Authenticator Client Library
-webauthn-authenticator-rs = { version = "0.6.2", features = ["softpasskey"] } # Software authenticator that stands in for a real device in tests.
+webauthn-authenticator-rs = { version = "0.6.3", features = ["softpasskey"] } # Software authenticator that stands in for a real device in tests.
 # Webauthn Framework for Rust Web Servers
-webauthn-rs = "0.6.2"
+webauthn-rs = "0.6.3"
 
 [dev-dependencies]
 # HTTP mocking library for Rust

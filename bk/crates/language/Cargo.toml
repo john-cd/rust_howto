@@ -129,18 +129,18 @@ path = "examples/iterator_branches.rs"
 test = true
 
 [dependencies]
-anyhow = "1.0.104"
-auto_enums = "0.8.10"
+anyhow = "1.0.105"
+auto_enums = "0.8.11"
 cfg-if = "1.0.5"
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 proc_macros = { version = "0.1.2", path = "../proc_macros" }
 rustversion = "1.0.23"
 strum = { version = "0.28.0", features = ["derive"] }
-tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread"] }
 
 [dev-dependencies]
 # Test harness for ui tests of compiler diagnostics
-trybuild = "1.0.122"
+trybuild = "1.0.127"
 
 [features]
 full = []

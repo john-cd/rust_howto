@@ -26,17 +26,17 @@ test = true
 
 [dependencies]
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # HTTP routing and request handling library that focuses on ergonomics and modularity
 axum = "0.8.9"
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 # Service implementation to run an axum webserver on shuttle
 shuttle-axum = "0.57.0"
 # Runtime to run a service on the Shuttle platform (https://www.shuttle.dev)
 shuttle-runtime = "0.57.0"
 # An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.
-tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "time", "test-util"] }
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread", "time", "test-util"] }
 
 [lints]
 workspace = true

@@ -89,7 +89,7 @@ test = true
 
 [dependencies]
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # Approximate floating point equality comparisons and assertions.
 approx = "0.5.1" # was pinned at 0.4.0
 # Numerical optimization in pure Rust
@@ -99,7 +99,7 @@ argmin-math = { version = "0.5.1", default-features = false, features = [
     "vec",
 ] } # `Vec<f64>` parameters for `argmin` solvers.
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 # An implementation of the CMA-ES optimization algorithm.
 cmaes = "0.2.2" # CMA-ES evolution strategy.
 # Provides fixed-point numeric types for deterministic arithmetic without floating-point rounding.
@@ -127,9 +127,9 @@ ordered-float = "5.5.1"
 # Graph data structure library. Provides graph types and graph algorithms.
 petgraph = "0.8.3" # Directed graphs and graph algorithms.
 # A Rust library for genetic algorithms and artificial evolution.
-radiate = { version = "1.3.2", default-features = false } # Genetic algorithms.
+radiate = { version = "1.3.3", default-features = false } # Genetic algorithms.
 # Random number generators and other randomness functionality.
-rand = "0.10.3" # Seeded random numbers for the particle swarm example.
+rand = "0.10.5" # Seeded random numbers for the particle swarm example.
 # Either acts as rayon or creates a single-threaded facade
 rayon = "1.12.0" # Parallel evaluation of independent graph levels.
 # Decimal number implementation written in pure Rust suitable for financial and fixed-precision calculations.
@@ -137,10 +137,10 @@ rust_decimal = "1.43.0"
 # Shorthand macros to assist creating Decimal types.
 rust_decimal_macros = "1.40.0"
 # A JSON serialization file format
-serde_json = "1.0.154"
+serde_json = "1.0.157"
 # A sparse matrix library
 # Linfa 0.8.1 pins sprs to 0.11.2 in this workspace.
-sprs = "0.11.2"
+sprs = "=0.11.2"
 # Probability distributions and statistical functions.
 statrs = { version = "0.18.0", default-features = false }
 # Typenum is a Rust library for type-level numbers evaluated at compile time. It currently supports bits, unsigned integers, and signed integers....

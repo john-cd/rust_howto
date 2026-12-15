@@ -28,7 +28,7 @@ path = "examples/route_measurements.rs"
 test = true
 
 [dependencies]
-clap = "4.6.7"
+clap = "4.6.10"
 # Geospatial primitives and algorithms
 geo = "0.33.1"
 # Geocoding library for Rust

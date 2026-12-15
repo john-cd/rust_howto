@@ -83,16 +83,16 @@ path = "examples/debounced_save.rs"
 test = true
 
 [dependencies]
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 atomicwrites = "0.4.4" # Atomic file replacement.
 camino = "1.2.6"
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 directories = "6.0.0"
 dirs = "7.0.0"
 dunce = "1.0.5" # Canonicalize paths without the Windows `\\?\` prefix.
 glob = "0.3.4"
-globset = "0.4.21"
-ignore = "0.4.34"
+globset = "0.4.22"
+ignore = "0.4.35"
 infer = "0.22.0" # Detect file types from their content.
 memmap2 = "0.9.12"
 notify = "8.2.2"
@@ -103,7 +103,7 @@ remove_dir_all = { version = "1.0.0", features = ["parallel"] }
 same-file = "1.0.6"
 tempfile = "3.27.0"
 utils = { version = "0.1.2", path = "../../utils" }
-walkdir = "2.5.0"
+walkdir = "2.5.1"
 
 [lints]
 workspace = true

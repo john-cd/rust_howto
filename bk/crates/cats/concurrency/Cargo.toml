@@ -86,9 +86,9 @@ test = true
 # Actor framework for Rust
 actix = "0.13.6"
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 # Multi-producer multi-consumer channels for message passing
 crossbeam-channel = "0.5.17"
 # Provides lock-free queues for passing data between concurrent threads.
@@ -120,7 +120,7 @@ parking_lot = "0.13.0"
 # A actor framework for Rust
 ractor = "0.16.6"
 # Random number generators and other randomness functionality.
-rand = { version = "0.10.4", features = ["thread_rng"] }
+rand = { version = "0.10.5", features = ["thread_rng"] }
 # Either acts as rayon or creates a single-threaded facade
 rayon = "1.12.0"
 # Disabled: Riker has no compatible update for its vulnerable transitive dependencies.
@@ -130,17 +130,17 @@ ringbuf = "0.6.0"
 # A realtime-safe single-producer single-consumer ring buffer
 rtrb = "0.4.1"
 # Pure Rust SHA-256 for the parallel file-hashing example, without a native `cc` build.
-sha2 = "0.11.1"
+sha2 = "0.11.3"
 # Stakker actor example in the actors chapter.
-stakker = { version = "0.2.16", optional = true, features = ["multi-thread"] }
+stakker = { version = "0.2.17", optional = true, features = ["multi-thread"] }
 # Library for managing threads priority and schedule policies
 thread-priority = "3.1.1"
 # A thread pool for running a number of jobs on a fixed set of worker threads.
 threadpool = "1.8.1"
 # An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.
-tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread"] }
 # Recursively walk a directory.
-walkdir = "2.5.0"
+walkdir = "2.5.1"
 
 # Creates isolated JPEG fixtures for the thumbnail example test.
 [dev-dependencies]

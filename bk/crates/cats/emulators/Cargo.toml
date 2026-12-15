@@ -23,11 +23,11 @@ path = "examples/emulators/main.rs"
 test = true
 
 [dependencies]
-clap = "4.6.7"
+clap = "4.6.10"
 # A Rust library for parsing and generating Intel HEX (or IHEX) objects. This format is commonly used for representing compiled program code and...
 ihex = "3.0.0"
 # A fast and secure RISC-V based virtual machine
-polkavm = "0.38.0"
+polkavm = "0.38.1"
 # Writes the small example guest blob from PolkaVM instructions.
 polkavm-common = "0.38.0"
 

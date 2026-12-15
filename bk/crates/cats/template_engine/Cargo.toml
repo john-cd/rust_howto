@@ -29,9 +29,9 @@ test = true
 
 [dependencies]
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # A generic serialization/deserialization framework
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 # Template engine based on Jinja2/Django templates
 tera = { version = "2.4.0", features = ["glob_fs"] }
 # Simple, lightweight template engine

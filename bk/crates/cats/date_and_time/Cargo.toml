@@ -49,14 +49,14 @@ test = true
 
 [dependencies]
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # Date and time library for Rust
-chrono = "0.4.45"
+chrono = "0.4.46"
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 # A parser and formatter for std::time::{Duration, SystemTime}
 humantime = "2.4.0"
-jiff = { version = "0.2.38", features = ["tzdb-bundle-always"] }
+jiff = { version = "0.2.46", features = ["tzdb-bundle-always"] }
 # Date and time library. Fully interoperable with the standard library. Mostly compatible with #![no_std].
 time = { version = "0.3.55", features = [
     "formatting",

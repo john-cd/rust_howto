@@ -63,31 +63,31 @@ path = "examples/cache_revalidation.rs"
 test = true
 
 [dependencies]
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 axum = "0.8.9"
-backon = "1.6.0"
-clap = { version = "4.6.7", features = ["derive"] }
+backon = "1.7.0"
+clap = { version = "4.6.10", features = ["derive"] }
 futures-util = "0.3.34"
 governor = "0.10.4"
-http = "1.5.0"
+http = "1.6.0"
 http-body-util = "0.1.5"
 http-cache-semantics = { version = "3.0.0", default-features = false }
-hyper = "1.12.0"
-hyper-util = "0.1.21"
+hyper = "1.13.1"
+hyper-util = "0.1.22"
 reqwest = { version = "0.13.5", features = ["blocking", "json", "query", "stream"] }
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 tempfile = "3.27.0"
-tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "fs", "io-util", "io-std"] }
-ureq = "3.5.1"
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread", "fs", "io-util", "io-std"] }
+ureq = "3.6.0"
 url = "2.5.9"
 
 [dev-dependencies]
 # HTTP mocking for Rust.
 mockito = "1.7.2"
 # Parses captured JSON request bodies in the REST API example tests.
-serde_json = "1.0.154"
+serde_json = "1.0.157"
 # An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.
-tokio = { version = "1.54.1", features = ["time", "test-util"] }
+tokio = { version = "1.54.2", features = ["time", "test-util"] }
 
 [lints]
 workspace = true

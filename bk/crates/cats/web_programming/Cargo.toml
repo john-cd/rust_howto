@@ -49,15 +49,15 @@ test = true
 
 [dependencies]
 # Sanitizes untrusted HTML by removing unsafe elements and attributes.
-ammonia = "4.2.4"
+ammonia = "4.2.6"
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # A cheap reference-counted byte buffer.
-bytes = "1.12.1"
+bytes = "1.12.2"
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 # A set of types for representing HTTP requests and responses.
-http = "1.5.0"
+http = "1.6.0"
 # Traits for asynchronous HTTP request and response bodies.
 http-body = "1.1.0"
 # Adapters and combinators for asynchronous HTTP bodies.
@@ -71,13 +71,13 @@ mime_guess = "2.0.5"
 # A pull parser for CommonMark
 pulldown-cmark = "0.13.6"
 # A lightweight regex engine that optimizes for binary size and compilation time.
-regex = "1.13.1"
+regex = "1.13.2"
 # higher level HTTP client library
 reqwest = "0.13.5"
 # Parses HTML documents and selects elements with CSS selectors.
 scraper = "0.29.0"
 # An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.
-tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread"] }
 # URL library for Rust, based on the WHATWG URL Standard
 url = "2.5.9"
 

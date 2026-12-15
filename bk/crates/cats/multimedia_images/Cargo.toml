@@ -39,7 +39,7 @@ test = true
 
 [dependencies]
 avif-decode = { version = "3.0.0", default-features = false }
-clap = "4.6.7"
+clap = "4.6.10"
 image = { version = "0.25.10", default-features = false, features = ["jpeg", "png"] }
 imgref = "1.12.3"
 kamadak-exif = "0.6.2"

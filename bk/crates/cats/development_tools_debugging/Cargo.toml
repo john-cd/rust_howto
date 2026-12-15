@@ -49,17 +49,17 @@ test = true
 
 [dependencies]
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # HTTP routing and request handling library that focuses on ergonomics and modularity
 axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio"] } # Serve a `/metrics` route.
 # Date and time library for Rust
-chrono = "0.4.45"
+chrono = "0.4.46"
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 # A logging implementation for `log` which is configured via an environment variable.
-env_logger = "0.11.11"
+env_logger = "0.11.13"
 # A set of types for representing HTTP requests and responses.
-http = { version = "1.5.0", optional = true } # Header map used to carry the trace context.
+http = { version = "1.6.0", optional = true } # Header map used to carry the trace context.
 # A lightweight logging facade for Rust
 log = "0.4.35"
 # A highly configurable multi-output logging implementation for the `log` facade
@@ -81,11 +81,11 @@ opentelemetry-otlp = { version = "0.33.1", default-features = false, features = 
 # Semantic conventions for OpenTelemetry
 opentelemetry-semantic-conventions = { version = "0.33.1", optional = true } # Names for standard attribute keys such as `http.route`.
 # An OpenTelemetry exporter for stdout
-opentelemetry-stdout = { version = "0.33.1", optional = true } # Exports spans to stdout for a self-contained example.
+opentelemetry-stdout = { version = "0.33.2", optional = true } # Exports spans to stdout for a self-contained example.
 # The SDK for the OpenTelemetry metrics collection and distributed tracing framework
 opentelemetry_sdk = { version = "0.33.1", default-features = false, features = ["rt-tokio", "trace", "testing"], optional = true } # Provides tracer providers for the stdout exporter example.
 # A generic serialization/deserialization framework
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 # Structured, extensible, composable logging for Rust
 slog = "2.8.2"
 # Asynchronous drain for slog-rs
@@ -97,19 +97,19 @@ slog-term = "2.9.2"
 # A library for managing temporary files and directories.
 tempfile = "3.27.0"
 # An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.
-tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread"] }
 # Application-level tracing for Rust.
-tracing = "0.1.44"
+tracing = "0.1.45"
 # Provides utilities for file appenders and making non-blocking writers.
-tracing-appender = "0.2.5"
+tracing-appender = "0.2.6"
 # OpenTelemetry integration for tracing
 tracing-opentelemetry = { version = "0.34.0", optional = true }
 # Utilities for implementing and composing `tracing` subscribers.
-tracing-subscriber = { version = "0.3.23", features = ["env-filter", "time", "json"] }
+tracing-subscriber = { version = "0.3.24", features = ["env-filter", "time", "json"] }
 
 [dev-dependencies]
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # Combinators and adapters for HTTP request or response bodies.
 http-body-util = "0.1.5"
 # Helper types/functions used by the metrics ecosystem.

@@ -38,9 +38,9 @@ test = true
 
 [dependencies]
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # Random number generators and other randomness functionality.
-rand = { version = "0.10.3", features = ["thread_rng"] }
+rand = { version = "0.10.5", features = ["thread_rng"] }
 # URL library for Rust, based on the WHATWG URL Standard
 url = "2.5.9"
 

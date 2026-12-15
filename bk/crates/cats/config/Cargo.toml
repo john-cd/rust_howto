@@ -30,9 +30,9 @@ test = true
 [dependencies]
 ## General
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["cargo", "derive"] }
+clap = { version = "4.6.10", features = ["cargo", "derive"] }
 # Layered configuration system for Rust applications.
 config = "0.15.27"
 # Loads and saves application configuration files with minimal setup.
@@ -42,7 +42,7 @@ dotenvy = "0.15.7"
 # deserialize env vars into typesafe structs
 envy = "0.4.2"
 # A generic serialization/deserialization framework
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 
 [dev-dependencies]
 # A library for managing temporary files and directories.

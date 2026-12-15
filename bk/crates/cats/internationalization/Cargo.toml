@@ -28,9 +28,9 @@ path = "examples/locale_collation.rs"
 test = true
 
 [dependencies]
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 icu = { version = "2.4.0", features = ["compiled_data"] }
-icu_collator = "2.4.0"
+icu_collator = "2.4.1"
 
 [lints]
 workspace = true

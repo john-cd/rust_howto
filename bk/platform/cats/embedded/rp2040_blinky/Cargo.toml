@@ -8,10 +8,10 @@ rust-version = "1.100.1"
 publish = false
 
 [dependencies]
-cortex-m-rt = "0.7.5"
+cortex-m-rt = "0.7.7"
 embassy-executor = { version = "0.10.0", features = ["executor-thread"] }
 embassy-rp = { version = "0.10.0", features = ["critical-section-impl", "executor-thread", "rp2040", "time-driver"] }
-embassy-time = "0.5.1"
+embassy-time = "0.5.2"
 panic-halt = "1.0.0"
 
 [workspace]

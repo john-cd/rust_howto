@@ -9,11 +9,11 @@ rust-version = "1.100.1"
 publish = false
 
 [dependencies]
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 axum = "0.8.9"
 http-body-util = "0.1.5"
 tempfile = "3.27.0"
-tokio = { version = "1.54.1", features = ["macros", "rt"] }
+tokio = { version = "1.54.2", features = ["macros", "rt"] }
 tower = { version = "0.5.3", features = ["util"] }
 tower-sessions = { version = "0.15.0", default-features = false, features = ["axum-core"] }
 tower-sessions-sqlx-store = { version = "0.16.0", features = ["sqlite"] }

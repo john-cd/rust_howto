@@ -38,7 +38,7 @@ path = "examples/machine_learning/main.rs"
 test = true
 
 [dependencies]
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 arc-swap = { version = "1", optional = true }
 augurs = { version = "0.10", features = ["ets", "mstl"] }
 # Provides tensors, devices, and core operations for the Candle machine-learning framework.
@@ -46,7 +46,7 @@ candle-core = { version = "0.11.1", optional = true }
 # Provides neural-network layers and training utilities for Candle.
 candle-nn = { version = "0.11.1", optional = true }
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 # A Machine Learning framework for Rust
 linfa = "0.8.1"
 # A collection of clustering algorithms

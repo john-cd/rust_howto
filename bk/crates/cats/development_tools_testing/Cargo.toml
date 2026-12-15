@@ -121,15 +121,15 @@ path = "examples/network_recovery.rs"
 test = true
 
 [dependencies]
-anyhow = "1.0.104"
-clap = { version = "4.6.7", features = ["derive"] }
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
 float-cmp = "0.10.0"
-postgres-types = { version = "0.2.14", features = ["derive"], optional = true }
+postgres-types = { version = "0.2.15", features = ["derive"], optional = true }
 predicates = "3.1.4"
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 testcontainers-modules = { git = "https://github.com/testcontainers/testcontainers-rs-modules-community.git", rev = "d69e3a09397532accea9d9e907fecc280b1513a8", features = ["postgres"], optional = true }
-tokio = { version = "1.54.1", features = ["io-util", "macros", "rt", "time", "test-util"] }
-tokio-postgres = { version = "0.7.18", optional = true }
+tokio = { version = "1.54.2", features = ["io-util", "macros", "rt", "time", "test-util"] }
+tokio-postgres = { version = "0.7.19", optional = true }
 
 [dev-dependencies]
 # Approximate floating point equality comparisons and assertions.
@@ -158,7 +158,7 @@ proptest = "1.12.0"
 rstest = "0.28.0"
 turmoil = "0.7.2"
 # Simple, safe HTTP client
-ureq = "3.5.1"
+ureq = "3.6.0"
 
 [features]
 postgres-container = ["dep:postgres-types", "dep:testcontainers-modules", "dep:tokio-postgres"]

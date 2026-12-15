@@ -150,13 +150,13 @@ test = true
 
 [dependencies]
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # Image and text handling for the OS clipboard.
 arboard = "3.7.0"
 # Low-level windowing system geared towards making audio plugin UIs.
 baseview = { version = "0.4.2", git = "https://github.com/RustAudio/baseview", rev = "4fe59b368f50573127fa1285767208781bc03cdf", optional = true }
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 # Pure Rust multi-line text handling
 cosmic-text = "0.19.0"
 # Build fullstack web, desktop, and mobile apps with a single codebase.
@@ -194,7 +194,7 @@ glutin-winit = { version = "0.5.0", optional = true }
 # A cross-platform GUI library inspired by Elm
 iced = { version = "0.14.0", optional = true }
 # Cross-platform window setup with optional bitmap rendering
-minifb = { version = "0.29.0", optional = true }
+minifb = { version = "0.29.1", optional = true }
 # A UI layout engine
 morphorm = "0.9.0"
 # Shader translator and validator. Part of the wgpu project
@@ -204,7 +204,7 @@ naga27 = { package = "naga", version = "=27.0.3", features = ["termcolor"], opti
 # Parley provides an API for implementing rich text layout.
 parley = "0.12.0" # Also requires smallvec 1.16.
 # Synchronously block the thread until a future completes
-pollster = { version = "1.0.1", optional = true } # for the Vello example
+pollster = { version = "1.0.3", optional = true } # for the Vello example
 # Interoperability library for Rust Windowing applications.
 raw-window-handle = { version = "0.6.2", optional = true }
 # Opens native file and folder selection dialogs across desktop platforms.
@@ -220,15 +220,15 @@ softbuffer = { version = "0.4.8", optional = true }
 # A flexible UI layout library
 taffy = "0.15.1"
 # Application-level tracing for Rust.
-tracing = "0.1.44"
+tracing = "0.1.45"
 # Utilities for implementing and composing `tracing` subscribers.
-tracing-subscriber = "0.3.23"
+tracing-subscriber = "0.3.24"
 # URL library for Rust, based on the WHATWG URL Standard
 url = "2.5.9"
 # A GPU compute-centric 2D renderer.
 vello = { version = "0.11.0", optional = true } # Uses wgpu 30, matching this workspace.
 # Cross-platform, safe, pure-rust graphics API
-wgpu = "30.0.1"
+wgpu = "30.0.2"
 # Cross-platform window creation library.
 winit = "0.30.13" # for vello, winit examples
 # A next-generation cross-platform Rust UI framework.

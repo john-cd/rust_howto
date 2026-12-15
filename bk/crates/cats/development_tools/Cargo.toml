@@ -108,18 +108,18 @@ test = true
 
 [dependencies]
 # Application-level tracing for Rust.
-tracing = "0.1.44"
+tracing = "0.1.45"
 # Utilities for implementing and composing `tracing` subscribers.
-tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 
 [dev-dependencies]
 annotate-snippets = "0.12.18"
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # structured access to the output of `cargo metadata`
 cargo_metadata = "0.23.1"
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 # API client for crates.io
 crates_io_api = "0.12.0"
 # Macro to generate doc comments
@@ -140,7 +140,7 @@ syn = { version = "3.0.10", features = ["full", "visit"] }
 # Isolated filesystem fixtures for local crate-index examples.
 tempfile = "3.27.0"
 # Yet another format-preserving TOML parser.
-toml_edit = "0.25.19"
+toml_edit = "0.25.21"
 # Local Cargo, metadata, and book-index operations reused from the helper tools.
 tool_lib = { version = "0.1.2", path = "../../../../tools/tool_lib" }
 # A simple event-driven library for parsing WebAssembly binary files.
@@ -148,7 +148,7 @@ wasmparser = "0.263.0"
 # Rust converter from the WebAssembly binary format to the text format.
 wasmprinter = "0.263.0"
 # Rust parser for the WebAssembly Text format, WAT
-wat = "1.263.0"
+wat = "1.264.0"
 
 [lints]
 workspace = true

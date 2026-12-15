@@ -38,16 +38,16 @@ path = "examples/socket2_listener.rs"
 test = true
 
 [dependencies]
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 axum = { version = "0.8.9", features = ["tokio"] }
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 futures-util = "0.3.34"
-ngrok = { version = "0.19.0", default-features = false, features = [
+ngrok = { version = "0.19.1", default-features = false, features = [
     "axum",
     "ring",
 ] } # Share the ring TLS backend across Windows dependencies.
 socket2 = "0.6"
-tokio = { version = "1.54.1", features = ["io-util", "macros", "rt-multi-thread", "signal"] }
+tokio = { version = "1.54.2", features = ["io-util", "macros", "rt-multi-thread", "signal"] }
 tokio-util = { version = "0.7.20", features = ["codec"] }
 url = "2.5.9"
 
@@ -63,7 +63,7 @@ pingora = { version = "0.9.0", git = "https://github.com/cloudflare/pingora", re
 
 [target.'cfg(target_os = "linux")'.dependencies]
 # Supplies async read and write extension traits for Glommio TCP streams.
-futures-lite = "2.6.1"
+futures-lite = "2.7.0"
 # Glommio is a thread-per-core crate that makes writing highly parallel asynchronous applications in a thread-per-core architecture easier for...
 glommio = "0.9.0"
 

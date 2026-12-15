@@ -31,8 +31,8 @@ test = true
 [dev-dependencies]
 ## General
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
-clap = "4.6.7"
+anyhow = "1.0.105"
+clap = "4.6.10"
 # A plotting library powered by Plotly.js
 plotly = "0.14.1"
 # A Rust drawing library focus on data plotting for both WASM and native applications
