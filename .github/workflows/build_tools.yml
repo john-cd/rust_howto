@@ -91,8 +91,16 @@ jobs:
         # docker/setup-buildx-action v4.4.1
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
 
+      # The Buildx CLI needs the runner cache runtime for the type=gha backend.
+      - name: Expose the GitHub Actions cache runtime
+        # crazy-max/ghaction-github-runtime v4.1.0
+        uses: crazy-max/ghaction-github-runtime@878d8b7a6623bf7103d29f99dc61bf060c1253a5
+
       - name: Build local-tool-builder image
         run: |
+          set -euo pipefail
+          : "${ACTIONS_RESULTS_URL:?GitHub Actions cache service URL is missing}"
+          : "${ACTIONS_RUNTIME_TOKEN:?GitHub Actions cache runtime token is missing}"
           source .devcontainer/.env
           cache_scope="rust_howto_tools-${RUST_VERSION}-$(sha256sum tools/Cargo.lock | cut -c1-12)"
           docker buildx build \

@@ -165,7 +165,7 @@ Events: `push, pull_request, workflow_dispatch`. Branch/path filters and manual 
 
 | Job | Runs on / reuse | Dependencies | Guard | Main checks or side effects |
 | --- | --- | --- | --- | --- |
-| build | "ubuntu-latest" | [] | Successful dependencies (default) | Code checkout (clones the Git repository); Check out Book Tooling; Set up Docker Buildx; Build local-tool-builder image; Run tools tests inside container |
+| build | "ubuntu-latest" | [] | Successful dependencies (default) | Code checkout (clones the Git repository); Check out Book Tooling; Set up Docker Buildx; Expose the GitHub Actions cache runtime; Build local-tool-builder image; Run tools tests inside container |
 
 ### [Check staging workspace (advisory)](check_staging_workspace.yml)
 
