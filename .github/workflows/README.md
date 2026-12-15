@@ -62,7 +62,9 @@ local Docker builds, initialize the submodule with your Git credentials first.
 
 ## CI cost and local checks
 
-The Windows book workflow has a three-hour job limit. A cold run reached tests after
+The Windows book workflow checks for `unzip` in Git Bash before the MSRV build. If the
+runner image omits it, Chocolatey supplies a pinned version for the prebuilt tool installer.
+The workflow has a three-hour job limit. A cold run reached tests after
 118 minutes, so the limit includes room for doctests, helper builds, and book rendering.
 All validation steps remain enabled.
 

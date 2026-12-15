@@ -147,6 +147,15 @@ jobs:
           # NASM (required by aws-lc-sys) is not added to PATH by its installer.
           Add-Content $env:GITHUB_PATH 'C:\Program Files\NASM'
 
+      # install-action extracts Windows release archives from Git Bash. Some hosted
+      # images omit unzip, so check the same shell before compiling the MSRV graph.
+      - name: Ensure unzip is available for prebuilt tools
+        run: |
+          if ! command -v unzip >/dev/null; then
+            choco install unzip --version=6.0.0.20250209 --confirm --no-progress
+          fi
+          unzip -v
+
       - name: Protoc version (debug)
         run: protoc --version
 
