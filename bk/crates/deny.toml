@@ -60,187 +60,187 @@ confidence-threshold = 0.8
 exceptions = [
   # The AWS Smithy CBOR dependency uses the license already accepted in bk/platform.
   # https://github.com/john-cd/rust_howto/issues/2589
-  { crate = "minicbor@=2.3.1", allow = ["BlueOak-1.0.0"] },
+  { crate = "minicbor:=2.3.1", allow = ["BlueOak-1.0.0"] },
   # The mathematics examples intentionally demonstrate arbitrary precision
   # through rug/GMP. Readers obtain these LGPL crates independently from
   # crates.io; the book publishes neither their sources nor linked binaries.
   # Review by 2026-12-16: https://github.com/john-cd/rust_howto/issues/2283
-  { crate = "rug@=1.30.0", allow = ["LGPL-3.0-or-later"] },
-  { crate = "gmp-mpfr-sys@=1.7.1", allow = ["LGPL-3.0-or-later"] },
+  { crate = "rug:=1.30.0", allow = ["LGPL-3.0-or-later"] },
+  { crate = "gmp-mpfr-sys:=1.7.1", allow = ["LGPL-3.0-or-later"] },
   # The optional SurrealDB example uses kv-mem and parse to teach an embedded
   # in-memory database. Upstream 4.0.1 ships these exact packages with BUSL-1.1
   # license files. The book publishes the example source only.
   # Review by 2026-12-16: https://github.com/john-cd/rust_howto/issues/2282
-  { crate = "surrealdb@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-catalog@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-cnf@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-collections@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-common@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-core@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-datastore@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-engine-api@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-engine-local@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-expr@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-iam@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-idx@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-keyspace-macro@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-kvs@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-kvs-any@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-kvs-mem@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-observe@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-parse-common@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-parser-next@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-rpc@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-runtime@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-stored-derive@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-strand@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-types@=4.0.1", allow = ["BUSL-1.1"] },
-  { crate = "surrealdb-types-derive@=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-catalog:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-cnf:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-collections:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-common:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-core:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-datastore:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-engine-api:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-engine-local:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-expr:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-iam:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-idx:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-keyspace-macro:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-kvs:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-kvs-any:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-kvs-mem:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-observe:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-parse-common:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-parser-next:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-rpc:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-runtime:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-stored-derive:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-strand:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-types:=4.0.1", allow = ["BUSL-1.1"] },
+  { crate = "surrealdb-types-derive:=4.0.1", allow = ["BUSL-1.1"] },
 ]
 
 # The upstream manifests use the deprecated LGPL-3.0+ identifier.
 # Review by 2026-12-16: https://github.com/john-cd/rust_howto/issues/2283
 [[licenses.clarify]]
-crate = "gmp-mpfr-sys@=1.7.1"
+crate = "gmp-mpfr-sys:=1.7.1"
 expression = "LGPL-3.0-or-later"
 license-files = [{ path = "LICENSE-LGPL.md", hash = 0x3ad3d07a }]
 
 [[licenses.clarify]]
-crate = "rug@=1.30.0"
+crate = "rug:=1.30.0"
 expression = "LGPL-3.0-or-later"
 license-files = [{ path = "LICENSE-LGPL.md", hash = 0x3ad3d07a }]
 
 # The published manifest points to the MIT license file.
 # Review by 2026-12-16: https://github.com/john-cd/rust_howto/issues/2283
 [[licenses.clarify]]
-crate = "tokio-tungstenite-wasm@=0.9.0"
+crate = "tokio-tungstenite-wasm:=0.9.0"
 expression = "MIT"
 license-files = [{ path = "LICENSE", hash = 0x5c83871f }]
 
 # SurrealDB publishes license-file metadata. Check the shipped BUSL terms.
 # Review by 2026-12-16: https://github.com/john-cd/rust_howto/issues/2282
 [[licenses.clarify]]
-crate = "surrealdb@=4.0.1"
+crate = "surrealdb:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-catalog@=4.0.1"
+crate = "surrealdb-catalog:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-cnf@=4.0.1"
+crate = "surrealdb-cnf:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-collections@=4.0.1"
+crate = "surrealdb-collections:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-common@=4.0.1"
+crate = "surrealdb-common:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-core@=4.0.1"
+crate = "surrealdb-core:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-datastore@=4.0.1"
+crate = "surrealdb-datastore:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-engine-api@=4.0.1"
+crate = "surrealdb-engine-api:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-engine-local@=4.0.1"
+crate = "surrealdb-engine-local:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-expr@=4.0.1"
+crate = "surrealdb-expr:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-iam@=4.0.1"
+crate = "surrealdb-iam:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-idx@=4.0.1"
+crate = "surrealdb-idx:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-keyspace-macro@=4.0.1"
+crate = "surrealdb-keyspace-macro:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-kvs@=4.0.1"
+crate = "surrealdb-kvs:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-kvs-any@=4.0.1"
+crate = "surrealdb-kvs-any:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-kvs-mem@=4.0.1"
+crate = "surrealdb-kvs-mem:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-observe@=4.0.1"
+crate = "surrealdb-observe:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-parse-common@=4.0.1"
+crate = "surrealdb-parse-common:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-parser-next@=4.0.1"
+crate = "surrealdb-parser-next:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-rpc@=4.0.1"
+crate = "surrealdb-rpc:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-runtime@=4.0.1"
+crate = "surrealdb-runtime:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-stored-derive@=4.0.1"
+crate = "surrealdb-stored-derive:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-strand@=4.0.1"
+crate = "surrealdb-strand:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-types@=4.0.1"
+crate = "surrealdb-types:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 
 [[licenses.clarify]]
-crate = "surrealdb-types-derive@=4.0.1"
+crate = "surrealdb-types-derive:=4.0.1"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xd8f74b3a }]
 

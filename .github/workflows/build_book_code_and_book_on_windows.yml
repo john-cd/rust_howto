@@ -173,7 +173,7 @@ jobs:
       # installer path to recompiling development tools on every fresh runner.
       - name: Install mdBook, mdBook linkcheck, Nextest, Just and cargo-deny (prebuilt binaries)
         # taiki-e/install-action v2.88.0
-        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83
+        uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579
         with:
           tool: mdbook@${{ env.MDBOOK_VERSION }},mdbook-linkcheck@${{ env.MDBOOK_LINKCHECK_VERSION }},cargo-nextest@${{ env.CARGO_NEXTEST_VERSION }},just@${{ env.JUST_VERSION }},cargo-deny
 

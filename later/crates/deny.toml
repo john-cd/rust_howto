@@ -60,37 +60,37 @@ confidence-threshold = 0.8
 exceptions = [
   # egui bundles the Ubuntu and Hack fonts (SIL OFL 1.1 and the Ubuntu Font License) in this crate.
   # Review by 2026-12-16: https://github.com/john-cd/rust_howto/issues/2283
-  { crate = "epaint_default_fonts@=0.34.3", allow = ["OFL-1.1", "Ubuntu-font-1.0"] },
-  { crate = "epaint_default_fonts@=0.36.2", allow = ["OFL-1.1", "Ubuntu-font-1.0"] },
-  { crate = "epaint_default_fonts@=0.37.0", allow = ["OFL-1.1", "Ubuntu-font-1.0"] },
+  { crate = "epaint_default_fonts:=0.34.3", allow = ["OFL-1.1", "Ubuntu-font-1.0"] },
+  { crate = "epaint_default_fonts:=0.36.2", allow = ["OFL-1.1", "Ubuntu-font-1.0"] },
+  { crate = "epaint_default_fonts:=0.37.0", allow = ["OFL-1.1", "Ubuntu-font-1.0"] },
   # The optional Slint examples use the upstream royalty-free license option.
   # Review by 2026-12-16: https://github.com/john-cd/rust_howto/issues/2283
-  { crate = "i-slint-backend-selector@=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
-  { crate = "i-slint-backend-winit@=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
-  { crate = "i-slint-common@=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
-  { crate = "i-slint-compiler@=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
-  { crate = "i-slint-core@=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
-  { crate = "i-slint-core-macros@=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
-  { crate = "i-slint-renderer-femtovg@=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
-  { crate = "i-slint-renderer-skia@=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
-  { crate = "i-slint-renderer-software@=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
-  { crate = "slint@=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
-  { crate = "slint-macros@=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
+  { crate = "i-slint-backend-selector:=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
+  { crate = "i-slint-backend-winit:=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
+  { crate = "i-slint-common:=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
+  { crate = "i-slint-compiler:=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
+  { crate = "i-slint-core:=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
+  { crate = "i-slint-core-macros:=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
+  { crate = "i-slint-renderer-femtovg:=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
+  { crate = "i-slint-renderer-skia:=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
+  { crate = "i-slint-renderer-software:=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
+  { crate = "slint:=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
+  { crate = "slint-macros:=1.18.1", allow = ["LicenseRef-Slint-Royalty-free-2.0"] },
   # The optional Wasmer recipe demonstrates Singlepass on non-Windows hosts.
   # The book distributes example source. The shipped license restricts production use.
   # Review by 2026-12-16: https://github.com/john-cd/rust_howto/issues/2283
-  { crate = "wasmer-compiler-singlepass@=7.5.0", allow = ["BUSL-1.1"] },
+  { crate = "wasmer-compiler-singlepass:=7.5.0", allow = ["BUSL-1.1"] },
 ]
 
 # Published manifests point to license files without SPDX expressions.
 # Review by 2026-12-16: https://github.com/john-cd/rust_howto/issues/2283
 [[licenses.clarify]]
-crate = "allo-isolate@=0.1.27"
+crate = "allo-isolate:=0.1.27"
 expression = "Apache-2.0"
 license-files = [{ path = "LICENSE", hash = 0x0a6d4ed6 }]
 
 [[licenses.clarify]]
-crate = "wasmer-compiler-singlepass@=7.5.0"
+crate = "wasmer-compiler-singlepass:=7.5.0"
 expression = "BUSL-1.1"
 license-files = [{ path = "LICENSE", hash = 0xa3d75455 }]
 
