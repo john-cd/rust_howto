@@ -7,6 +7,6 @@
 
 # A dated release keeps formatting output consistent across developer machines and CI.
 [toolchain]
-channel = "nightly-2026-11-16"
+channel = "nightly-2026-12-16"
 profile = "minimal"
 components = ["rustfmt"]
