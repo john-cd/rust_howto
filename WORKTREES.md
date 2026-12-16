@@ -47,6 +47,14 @@ it. `CODE_PYTHON_ENV_ROOT`, `CODE_PYTHON_BUILD_ROOT`, and
 `CODE_PYTHON_OUTPUT_ROOT` select external per-project/per-worktree locations.
 See the README for this repository's project paths and commands.
 
+## December 16, 2026 layout
+
+- Primary checkout (`D:/code/rust_howto`): `develop`, cache slot `main`. Obsolete
+  `later-to-bk-plan.md` retired after all nine chapters were migrated to `bk/`.
+- `.worktrees/a`: detached at `61c3a23a2`, cache slot `a`; merged branch
+  `codex/fix-mdbook-utils-pin` deleted.
+- `.worktrees/b`: detached at `547724f9f`, cache slot `b`.
+
 ## December 10, 2026 layout
 
 Slots a and b follow develop. Slots c and d and their isolated targets were removed.
