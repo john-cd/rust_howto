@@ -24,10 +24,6 @@ build-dir = "build"
 # Direct Cargo defaults to this checkout; the just runner supplies the registered worktree list.
 SCCACHE_BASEDIRS = { value = ".", relative = true }
 
-[env.SCCACHE_CACHE_SIZE]
-value = "45G"
-force = true
-
 [profile.dev]
 lto = "off"
 debug = 0

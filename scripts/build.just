@@ -65,7 +65,6 @@ export CARGO_BUILD_RUSTC_WRAPPER := env("CARGO_BUILD_RUSTC_WRAPPER", build_wrapp
 build_incremental_default := if os_family() == "windows" { if RUSTC_WRAPPER + CARGO_BUILD_RUSTC_WRAPPER == "" { "1" } else { "0" } } else { "0" }
 export CARGO_INCREMENTAL := env("CARGO_INCREMENTAL", build_incremental_default)
 export SCCACHE_DIR := build_code_sccache_root
-export SCCACHE_CACHE_SIZE := "45G"
 export SCCACHE_BASEDIRS := build_sccache_basedirs
 export TEMP := if os() == "windows" { build_code_temp_root } else { env("TEMP", "/tmp") }
 export TMP := if os() == "windows" { build_code_temp_root } else { env("TMP", "/tmp") }
@@ -130,7 +129,7 @@ build-env:
     @printf 'CARGO_INCREMENTAL=%s\n' {{ quote(CARGO_INCREMENTAL) }}
     @printf 'CARGO_BUILD_JOBS=%s\n' {{ quote(env("CARGO_BUILD_JOBS", "")) }}
     @printf 'SCCACHE_DIR=%s\n' {{ quote(SCCACHE_DIR) }}
-    @printf 'SCCACHE_CACHE_SIZE=%s\n' {{ quote(SCCACHE_CACHE_SIZE) }}
+    @printf 'SCCACHE_CACHE_SIZE=%s\n' {{ quote(env("SCCACHE_CACHE_SIZE", "")) }}
     @printf 'SCCACHE_BASEDIRS=%s\n' {{ quote(SCCACHE_BASEDIRS) }}
     @printf 'TEMP=%s\n' {{ quote(TEMP) }}
     @printf 'TMP=%s\n' {{ quote(TMP) }}
