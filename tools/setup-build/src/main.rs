@@ -462,14 +462,10 @@ fn restart_cache(repo_root: &Path) -> Result<()> {
     let mut start = Command::new("sccache");
     start
         .args(["--start-server"])
-        .env("SCCACHE_BASEDIRS", &value)
-        .env("SCCACHE_CACHE_SIZE", "45G");
+        .env("SCCACHE_BASEDIRS", &value);
     run_command(&mut start, "sccache --start-server")?;
     let mut stats = Command::new("sccache");
-    stats
-        .args(["--show-stats"])
-        .env("SCCACHE_BASEDIRS", value)
-        .env("SCCACHE_CACHE_SIZE", "45G");
+    stats.args(["--show-stats"]).env("SCCACHE_BASEDIRS", value);
     let output = run_command(&mut stats, "sccache --show-stats")?;
     print!("{}", String::from_utf8_lossy(&output.stdout));
     eprint!("{}", String::from_utf8_lossy(&output.stderr));
