@@ -120,7 +120,10 @@ if ($ConfigureHost) {
         if ($values[$key].Contains("'")) { throw "Cargo roots cannot contain a single quote: $($values[$key])" }
         $line = if ($key -eq 'incremental') { "$key = false" } else { "$key = '$($values[$key])'" }
         $pattern = '(?m)^[ \t]*' + [regex]::Escape($key) + '[ \t]*=.*$'
-        if ([regex]::IsMatch($body, $pattern)) { $body = [regex]::Replace($body, $pattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $line }) }
+        if ([regex]::IsMatch($body, $pattern)) {
+            if ($key -eq 'rustc-wrapper' -and [regex]::Match($body, $pattern).Value -notmatch '=\s*(?:""|'''')\s*(?:#.*)?$') { continue }
+            $body = [regex]::Replace($body, $pattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $line })
+        }
         else { $body = $body.TrimEnd() + "`n$line`n" }
     }
     $replacement = "[build]`n" + $body.TrimStart("`n")
