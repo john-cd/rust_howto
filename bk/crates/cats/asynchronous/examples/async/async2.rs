@@ -56,7 +56,7 @@ mod tests {
         use std::task::Context;
         use std::task::Poll;
 
-        let mut op = Box::pin(say_world());
+        let mut op = std::pin::pin!(say_world());
         // Creating the future ran nothing; polling it once runs it to the end.
         let waker = futures::task::noop_waker();
         let mut cx = Context::from_waker(&waker);

@@ -66,7 +66,7 @@ fn main() {
     // A projection can preserve pinning for a field declared structurally
     // pinned. Once the parent is pinned, this method returns a pinned borrow of
     // its `!Unpin` field.
-    let mut parent = Box::pin(PinnedParent {
+    let mut parent = std::pin::pin!(PinnedParent {
         field: PinnedField {
             _pin: PhantomPinned,
         },
@@ -146,7 +146,7 @@ mod tests {
     /// Verifies pinned parent projects to its field.
     #[test]
     fn test_pinned_parent_projects_to_its_field() {
-        let mut parent = Box::pin(PinnedParent {
+        let mut parent = std::pin::pin!(PinnedParent {
             field: PinnedField {
                 _pin: PhantomPinned,
             },
@@ -164,7 +164,7 @@ mod tests {
         async fn add_one(x: u32) -> u32 {
             x + 1
         }
-        let mut fut = Box::pin(add_one(42));
+        let mut fut = std::pin::pin!(add_one(42));
         let mut cx = Context::from_waker(Waker::noop());
         assert_eq!(fut.as_mut().poll(&mut cx), Poll::Ready(43));
     }
