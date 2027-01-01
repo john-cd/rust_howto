@@ -65,7 +65,7 @@ fn example1() {
         unpinned: 42,
     };
 
-    let mut pinned_basic = Box::pin(basic);
+    let mut pinned_basic = std::pin::pin!(basic);
     let projection = pinned_basic.as_mut().project();
 
     // `projection.pinned` is `Pin<&mut String>`.
