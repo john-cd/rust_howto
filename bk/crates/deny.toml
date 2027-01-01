@@ -28,6 +28,7 @@ ignore = [
   { id = "RUSTSEC-2026-0547", reason = "zip 8.6.0 is pinned by ggez 0.10.0 in the game_engines teaching example, which requires zip 8.x. That example does not decompress archive entries. Recheck when ggez accepts zip 9; review by 2027-01-19. https://github.com/john-cd/rust_howto/issues/2116" },
   { id = "RUSTSEC-2026-0548", reason = "zip 8.6.0 is pinned by ggez 0.10.0 in the game_engines teaching example, which requires zip 8.x. That example does not stream or extract archives. Recheck when ggez accepts zip 9.0.5 or newer; review by 2027-01-19. https://github.com/john-cd/rust_howto/issues/2116" },
   { id = "RUSTSEC-2026-0709", reason = "zen-engine 2.1.8 (latest on crates.io) requires rquickjs 0.10.0 / rquickjs-sys 0.10.0; fixed in >=0.15.0. Remove when zen-engine accepts rquickjs-sys >=0.15.0. Review by 2027-02-28. https://github.com/john-cd/rust_howto/issues/2247" },
+  { id = "RUSTSEC-2026-0344", reason = "ruzstd 0.8.3 is pulled transitively through object 0.38.1 -> rustc_codegen_spirv 0.11.0 -> spirv-builder 0.11.0 in the rust_gpu_triangle build dependency. Remove when spirv-builder/object accepts a patched ruzstd. Review by 2027-02-28. https://github.com/john-cd/rust_howto/issues/2247" },
 ]
 unmaintained = "workspace"
 unsound = "workspace"
