@@ -297,7 +297,7 @@ jobs:
       # Install the tool versions consumed by the following checks. Prefer the existing prebuilt
       # installer path to recompiling development tools on every fresh runner.
       - name: Install compiler cache
-        uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579
+        uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908
         with:
           tool: sccache@0.19.0
       # Reuse downloaded dependencies/compiler artifacts through this cache configuration. Cache
@@ -360,7 +360,7 @@ jobs:
       # Install the tool versions consumed by the following checks. Prefer the existing prebuilt
       # installer path to recompiling development tools on every fresh runner.
       - name: Install compiler cache
-        uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579
+        uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908
         with:
           tool: sccache@0.19.0
       # Reuse downloaded dependencies/compiler artifacts through this cache configuration. Cache
@@ -417,7 +417,7 @@ jobs:
       # alone does not execute the deployment job.
       - name: Upload artifacts
         # actions/upload-pages-artifact v5.0.0
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         with:
           path: ./book/html/
 
